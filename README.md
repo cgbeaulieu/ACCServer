@@ -4,6 +4,11 @@ A self-updating timing-screen dashboard for the **406 ACC Server** (Assetto Cors
 It's the sister of the ARK "Saga of 406" and the Dragonwilds dashboards and works the same way:
 a collector on the server PC, a `data.json` pushed to GitHub, and a page on GitHub Pages.
 
+**Live at <https://cgbeaulieu.github.io/ACCServer/>** (repo `cgbeaulieu/ACCServer`, public, published
+2026-11-28). The page is unlisted (`noindex`). Everything in this repo is public, so nothing secret
+goes in it: `collector\config.ps1` and `collector\state.json` are gitignored, and the server's
+passwords live in `C:\ACCServer\cfg`, outside the repo.
+
 **What's on it**
 
 | Section | Where the data comes from |
@@ -58,18 +63,14 @@ Open <http://localhost:8407/> for the real data, or <http://localhost:8407/?demo
 (`collect.ps1 -Offline` regenerates `data.sample.json` from fake result files run through the real
 parser). Port 8407, because the Dragonwilds preview uses 8406.
 
-## One-time setup
+## One-time setup (all done 2026-11-28)
 
-1. **Create the GitHub repo**, e.g. `cgbeaulieu/ACC-Dashboard`, the same way as `Dragonwilds-Dashboard`.
-2. **Push this folder.**
-   ```powershell
-   cd C:\ACCServer\Dashboard
-   git remote add origin https://github.com/cgbeaulieu/ACC-Dashboard.git
-   git push -u origin main
-   ```
-3. **Turn on Pages.** Repo → Settings → Pages → Deploy from a branch → `main` / root.
-4. **Config.** In `collector\config.ps1` set `Push = $true`.
-5. **Schedule it.** Run `collector\install-collector-task.ps1`. It registers
+1. **GitHub repo:** `cgbeaulieu/ACCServer` (public, like `Dragonwilds-Dashboard`).
+2. **Pushed this folder** as `main` (`origin` = `https://github.com/cgbeaulieu/ACCServer.git`; Git
+   Credential Manager holds the login, same as the other dashboards).
+3. **Pages:** Settings → Pages → Deploy from a branch → `main` / root.
+4. **Config:** `collector\config.ps1` has `Push = $true`.
+5. **Schedule:** `collector\install-collector-task.ps1` registered
    **"406 ACC Dashboard Collector"** every 5 minutes with absolute paths and "Start in" set, under
    `conhost.exe --headless` so no window pops up. Last Run Result always reads 0 that way, so check
    that `collector\state.json` keeps updating instead.
