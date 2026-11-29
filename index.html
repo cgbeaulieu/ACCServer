@@ -4,22 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
 <title>406 ACC Paddock</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700&family=Saira:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#07080a; --carbon:#0c0e11; --panel:#111419; --panel2:#171b21; --row:#141820; --row2:#10141a;
   --line:#232831; --line2:#2e3540;
   --ink:#eef1f5; --dim:#a3abb7; --faint:#68717e;
-  --red:#e4202e; --red-deep:#8e0f19; --yellow:#ffcc00; --purple:#b25cff; --green:#2fd673; --blue:#3aa0ff; --orange:#ff8a1f;
+  --red:#e4202e; --red-deep:#8e0f19; --band-red:#c4161c; --yellow:#ffcc00; --purple:#b25cff; --green:#2fd673; --blue:#3aa0ff; --orange:#ff8a1f;
   --gold:#f3c74f; --silver:#c9d1dc; --bronze:#d08a4e;
+  --hA:#e4202e; --hB:#2f8fef;
   --ui:"Titillium Web",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --disp:"Saira","Titillium Web",system-ui,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
+[id]{scroll-margin-top:66px}
 body{font-family:var(--ui);font-size:16px;line-height:1.45;min-height:100vh;
   background:
     radial-gradient(90% 40% at 50% -10%, rgba(228,32,46,.18), transparent 70%),
@@ -28,13 +33,28 @@ body{font-family:var(--ui);font-size:16px;line-height:1.45;min-height:100vh;
     var(--bg);
   background-attachment:fixed}
 a{color:var(--yellow)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+#v-paddock{padding-bottom:30px}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .dim{color:var(--dim)} .faint{color:var(--faint)}
 .purple{color:var(--purple)} .green{color:var(--green)} .yellow{color:var(--yellow)} .red{color:var(--red)}
 
 /* ---------- top bar ---------- */
 .kerb{height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#f4f4f4 28px 56px)}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid #1b1f26}
+.tb-in{max-width:1180px;margin:0 auto;padding:0 16px;height:54px;display:flex;align-items:center;gap:16px}
+.tb-logo{display:flex;align-items:baseline;gap:5px;text-decoration:none;font-weight:900;font-style:italic;color:#fff;font-size:24px;letter-spacing:-1px;line-height:1}
+.tb-logo span{color:var(--red);font-size:14px;letter-spacing:.5px}
+.tb-links{display:flex;gap:4px;margin-left:auto}
+.tb-links a{font:800 13px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-decoration:none;padding:10px 14px;border-radius:4px}
+.tb-links a:hover{background:rgba(255,255,255,.09)}
+.tb-links a.on{background:var(--red)}
+.tb-status{display:inline-flex;align-items:center;gap:7px;font:700 11px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.tb-status .s{display:none}
+.tb-status small{font:400 11px var(--ui);letter-spacing:.04em;text-transform:none;color:var(--faint)}
+.tb-status i{width:9px;height:9px;border-radius:50%;background:var(--faint);flex:none}
+.tb-status.on i{background:var(--green);animation:pulse 2s infinite} .tb-status.off i{background:var(--red)} .tb-status.warn i{background:var(--yellow)}
+
 header.hero{position:relative;padding:28px 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;justify-content:space-between}
 .logo{display:flex;align-items:baseline;gap:12px}
 .logo .num{font-weight:900;font-style:italic;font-size:64px;line-height:.85;letter-spacing:-2px;
@@ -42,15 +62,7 @@ header.hero{position:relative;padding:28px 0 18px;display:flex;flex-wrap:wrap;al
   text-shadow:0 0 30px rgba(228,32,46,.25)}
 .logo .acc{font-weight:900;font-style:italic;font-size:30px;color:var(--red);letter-spacing:1px}
 .tag{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin-top:8px}
-.statusbox{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:3px;font-weight:700;letter-spacing:.18em;font-size:13px;text-transform:uppercase;
-  background:var(--panel2);border:1px solid var(--line2)}
-.pill i{width:10px;height:10px;border-radius:50%;background:var(--faint)}
-.pill.on{border-color:rgba(47,214,115,.5);color:var(--green)} .pill.on i{background:var(--green);box-shadow:0 0 0 0 rgba(47,214,115,.6);animation:pulse 2s infinite}
-.pill.off{border-color:rgba(228,32,46,.6);color:var(--red)} .pill.off i{background:var(--red)}
-.pill.warn{border-color:rgba(255,204,0,.6);color:var(--yellow)} .pill.warn i{background:var(--yellow)}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,214,115,.55)}70%{box-shadow:0 0 0 9px rgba(47,214,115,0)}100%{box-shadow:0 0 0 0 rgba(47,214,115,0)}}
-.upd{font-size:12px;color:var(--faint);letter-spacing:.06em}
 .demo-flag{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);border:1px dashed var(--yellow);padding:3px 8px}
 
 /* ---------- panels ---------- */
@@ -80,9 +92,18 @@ h2 .sub{font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--fai
 .chip .bar{width:4px;align-self:stretch;border-radius:2px 0 0 2px}
 .chip small{color:var(--faint);font-weight:400}
 
+/* ---------- hot laps teaser (paddock) ---------- */
+.hotstrip{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;padding:14px 18px;text-decoration:none;color:var(--ink);border-color:rgba(228,32,46,.45)}
+.hotstrip:hover{border-color:var(--red)}
+.hotstrip .hs-k{font:900 13px var(--disp);letter-spacing:.2em;text-transform:uppercase;background:var(--red);color:#fff;padding:5px 10px;border-radius:3px}
+.hotstrip .hs-t{font:800 18px var(--disp);text-transform:uppercase}
+.hotstrip .hs-r{font-size:14px;color:var(--dim)} .hotstrip .hs-r b{color:var(--ink)} .hotstrip .hs-r .mono{color:var(--purple);font-weight:700}
+.hotstrip .hs-go{margin-left:auto;font:800 13px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:#fff}
+
 nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
 nav.jump a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
 nav.jump a:hover{color:var(--ink);border-color:var(--red)}
+.cell .v a{color:inherit;text-decoration:none} .cell .v a:hover{color:var(--red)}
 
 /* ---------- ledger ---------- */
 .tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
@@ -92,7 +113,7 @@ nav.jump a:hover{color:var(--ink);border-color:var(--red)}
 
 /* ---------- timing tables ---------- */
 .tt{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:15px}
-.tt th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:left;padding:4px 10px}
+.tt th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:left;padding:4px 10px;white-space:nowrap}
 .tt td{background:var(--row);padding:8px 10px;white-space:nowrap}
 .tt tr:nth-child(even) td{background:var(--row2)}
 .tt td:first-child{border-radius:3px 0 0 3px} .tt td:last-child{border-radius:0 3px 3px 0}
@@ -110,21 +131,6 @@ nav.jump a:hover{color:var(--ink);border-color:var(--red)}
 .form .f1{background:var(--gold);color:#1a1400} .form .f2{background:var(--silver);color:#111} .form .f3{background:var(--bronze);color:#1c0e02}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .scroll::-webkit-scrollbar{height:6px} .scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
-
-/* ---------- records ---------- */
-.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
-.rec{padding:16px 16px 12px}
-.rec .tn{font-weight:900;font-size:20px;letter-spacing:.02em;line-height:1.1}
-.rec .tl{font-size:12px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
-.rec .time{font-family:var(--mono);font-weight:700;font-size:34px;color:var(--purple);margin:8px 0 0;text-shadow:0 0 22px rgba(178,92,255,.35)}
-.rec .by{font-size:14px;color:var(--dim)} .rec .by b{color:var(--ink)}
-.sect{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px}
-.sect > div{background:var(--row);border-radius:3px;padding:5px 8px;border-top:2px solid var(--purple)}
-.sect .k{font-size:10px;letter-spacing:.2em;color:var(--faint)} .sect .v{font-family:var(--mono);font-size:13px} .sect .w{font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini{width:100%;border-collapse:collapse;font-size:14px}
-.mini td{padding:4px 0;border-top:1px solid var(--line)}
-.mini td.r{text-align:right;font-family:var(--mono)}
-.theo{font-size:12px;color:var(--faint);margin-top:8px}
 
 /* ---------- results ---------- */
 .sessions{display:flex;flex-direction:column;gap:10px}
@@ -158,12 +164,13 @@ details.sess[open] summary::after{content:"\2212"}
 .pbs summary{cursor:pointer;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
 .pbs table{width:100%;border-collapse:collapse;margin-top:6px}
 .pbs td{padding:3px 0;border-top:1px solid var(--line)} .pbs td.r{text-align:right;font-family:var(--mono)}
+.pbs td a{color:var(--ink);text-decoration:none} .pbs td a:hover{color:var(--red)}
 
 /* ---------- honours ---------- */
 .honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .hon{padding:14px 14px 12px}
 .hon .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
-.hon .w{font-weight:900;font-size:19px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hon .w{font-weight:900;font-size:19px;line-height:1.2;margin-top:4px;overflow-wrap:anywhere}
 .hon .d{font-size:13px;color:var(--dim)}
 
 /* ---------- garage ---------- */
@@ -188,7 +195,7 @@ details.sess[open] summary::after{content:"\2212"}
 .ev:first-child{border-top:0}
 .ev .when{font-size:13px;color:var(--faint);font-family:var(--mono)}
 .ev .ic{width:22px;height:22px;border-radius:3px;display:grid;place-items:center;font-size:12px;font-weight:900}
-.ev.record .ic{background:rgba(178,92,255,.2);color:var(--purple)} .ev.win .ic{background:rgba(243,199,79,.2);color:var(--gold)}
+.ev.win .ic{background:rgba(243,199,79,.2);color:var(--gold)}
 .ev.debut .ic{background:rgba(58,160,255,.18);color:var(--blue)} .ev.milestone .ic{background:rgba(47,214,115,.16);color:var(--green)}
 .ev.first .ic{background:rgba(228,32,46,.2);color:var(--red)}
 
@@ -200,47 +207,291 @@ details.sess[open] summary::after{content:"\2212"}
 .chart .cs{font-size:13px;color:var(--faint);margin-bottom:8px}
 .chart svg{display:block;width:100%;height:120px}
 
-footer{margin-top:56px;color:var(--faint);font-size:13px;text-align:center}
+/* ================= leaderboards ================= */
+.band{position:relative;overflow:hidden;padding:54px 0 64px}
+.band.black{background:#000}
+.band.red{background:var(--band-red);color:#fff}
+.band.white{background:#f2f3f5;color:#101317}
+.bhead{position:relative;text-align:center;padding:14px 16px 0;margin-bottom:30px}
+.ghost{position:absolute;left:0;top:50%;width:100%;transform:translateY(-54%);overflow:hidden;text-align:left;pointer-events:none;-webkit-user-select:none;user-select:none}
+.ghost .gt{display:inline-flex;white-space:nowrap;font:900 clamp(72px,12vw,172px)/1 var(--disp);text-transform:uppercase;color:rgba(255,255,255,.075);animation:drift 120s linear infinite}
+.ghost .gt span{padding-right:.32em}
+.band.red .ghost .gt{color:rgba(0,0,0,.17)}
+.band.white .ghost .gt{color:#dde0e5}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.ghost .gt,.livedot,.tb-status.on i{animation:none}}
+h2.btitle{display:block;position:relative;margin:0;font:900 clamp(32px,4.8vw,54px)/1.02 var(--disp);letter-spacing:.005em;text-transform:uppercase}
+h2.btitle::before{display:none}
+.bsub{position:relative;margin:12px auto 0;max-width:680px;font-size:15px;color:var(--dim)}
+.band.red .bsub{color:rgba(255,255,255,.85)}
+.band.white .bsub{color:#4a525e}
+.narrow{max-width:1000px;margin-left:auto;margin-right:auto}
+.lbempty{text-align:center;padding:26px 16px;color:var(--dim)}
+.lbempty b{display:block;font:900 24px var(--disp);text-transform:uppercase;color:var(--ink);margin-bottom:4px}
+.band.white .lbempty{color:#4a525e} .band.white .lbempty b{color:#101317}
+.band.red .lbempty{color:rgba(255,255,255,.85)} .band.red .lbempty b{color:#fff}
+
+/* hero */
+.lb-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:820px;margin:0 auto}
+.cdt{background:#0e1014;border:1px solid #1d222a;border-radius:6px;padding:14px 10px 12px;text-align:center}
+.cdt b{display:block;font:900 44px/1 var(--disp)}
+.cdt b .u{font-size:.45em;margin-left:2px;text-transform:none}
+.cdt small{display:block;font:800 11px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin-top:6px}
+button.cdt{color:inherit;font:inherit;cursor:pointer;width:100%} button.cdt:hover{border-color:var(--red)}
+.lb-ctl{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;margin:26px 0 12px}
+.mesel{display:inline-flex;align-items:center;gap:9px;font:800 12px var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+select{font:600 15px var(--ui);background:#111419;color:var(--ink);border:1px solid #2e3540;border-radius:999px;padding:7px 14px;max-width:220px;cursor:pointer}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+.pills{display:inline-flex;gap:4px;flex-wrap:wrap}
+.pb2{font:800 13px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;padding:9px 14px;border-radius:4px;border:1px solid #2a3039;background:transparent;color:#fff;cursor:pointer}
+.pb2:hover{background:rgba(255,255,255,.08)} .pb2.on{background:var(--red);border-color:var(--red)}
+.tpick{display:flex;align-items:center;gap:4px;margin-top:6px}
+.tp{display:flex;gap:6px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;flex:1;padding:4px 0}
+.tp::-webkit-scrollbar{display:none}
+.tp > :first-child{margin-left:auto} .tp > :last-child{margin-right:auto}
+.chev{flex:none;width:38px;height:42px;border:0;background:transparent;color:#fff;font:900 30px/1 var(--disp);cursor:pointer;border-radius:4px}
+.chev:hover{background:rgba(255,255,255,.08)}
+.tpb{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:10px 16px 9px;border-radius:4px;border:0;background:transparent;color:#fff;cursor:pointer;text-align:left}
+.tpb .tn{font:800 16px/1.1 var(--disp);text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:7px}
+.tpb .ts{font:500 12px var(--mono);color:var(--faint)}
+.tpb:hover{background:rgba(255,255,255,.07)}
+.tpb.on{background:var(--red)} .tpb.on .ts{color:rgba(255,255,255,.88)}
+.livedot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none;animation:pulse 2s infinite}
+.tpb.on .livedot{background:#fff}
+
+/* record band */
+#lb-rec{padding:60px 0}
+.rec-hero{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px 56px;align-items:center;max-width:1000px;margin:0 auto}
+.age .lbl{font:800 13px var(--disp);letter-spacing:.22em;text-transform:uppercase;margin-bottom:10px;text-align:center}
+.cd{display:flex;gap:8px;justify-content:center}
+.cd div{background:#000;border-radius:5px;min-width:78px;padding:12px 8px 9px;text-align:center}
+.cd b{display:block;font:900 44px/1 var(--disp);color:#fff}
+.cd small{display:block;font:800 10px var(--disp);letter-spacing:.16em;text-transform:uppercase;margin-top:6px;color:#fff}
+.age .idl{margin-top:14px;text-align:center;font-size:14px;color:rgba(255,255,255,.88)} .age .idl b{font-family:var(--mono)}
+.secs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:12px;text-align:left}
+.secs3 span{background:rgba(0,0,0,.3);border-radius:4px;padding:6px 9px;min-width:0}
+.secs3 small{display:block;font:800 10px var(--disp);letter-spacing:.16em;color:rgba(255,255,255,.8)}
+.secs3 b{display:block;font:700 14px var(--mono);color:#fff}
+.secs3 em{display:block;font-style:normal;font-size:12px;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-meta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:800 17px var(--disp);text-transform:uppercase;letter-spacing:.04em}
+.tagb{display:inline-block;font:900 12px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;border-radius:3px;background:#000;color:#fff}
+.tagb.new{background:#fff;color:var(--band-red)}
+.rh-track{font:900 clamp(30px,4.2vw,48px)/1 var(--disp);text-transform:uppercase;margin:10px 0 4px}
+.rh-time{font:900 clamp(56px,8vw,96px)/1 var(--disp);letter-spacing:-.01em}
+.rh-by{font-size:17px;margin-top:4px} .rh-by b{font-weight:700}
+.rh-foot{margin-top:18px;display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;font-size:14px;color:rgba(255,255,255,.88)}
+.btn{display:inline-block;font:800 13px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;padding:11px 18px;border-radius:999px;text-decoration:none;color:#fff;background:#000;border:0;cursor:pointer}
+.btn:hover{background:#1b1e24}
+
+/* podium */
+.target{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;border:1px solid rgba(255,204,0,.45);background:rgba(255,204,0,.07);border-radius:5px;padding:12px 16px;margin-bottom:26px;color:var(--dim);font-size:15px}
+.target .k{font:900 12px var(--disp);letter-spacing:.2em;color:var(--yellow);text-transform:uppercase;white-space:nowrap}
+.target b{color:var(--ink)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+.pc{min-width:0}
+.pc.p1{order:2} .pc.p2{order:1} .pc.p3{order:3}
+.pcard{background:#fff;border-radius:12px;padding:8px}
+.pc.p1 .pcard{background:var(--gold)} .pc.p2 .pcard{background:var(--silver)} .pc.p3 .pcard{background:var(--bronze)}
+.pin{position:relative;height:210px;border-radius:8px;background:#14171c;overflow:hidden}
+.pc.p1 .pin{height:262px}
+.pin .wedge{position:absolute;inset:0;background:#000;clip-path:polygon(0 66%,100% 34%,100% 100%,0 100%)}
+.pin .slash{position:absolute;inset:0;clip-path:polygon(0 54%,100% 22%,100% 36%,0 68%)}
+.pin .num{position:absolute;right:12px;top:-6px;font:900 150px/1 var(--disp);color:rgba(255,255,255,.1)}
+.pin .l406{position:absolute;left:14px;top:12px;font:900 italic 22px/1 var(--ui);color:#fff;letter-spacing:-1px}
+.pin .nm{position:absolute;left:14px;right:14px;bottom:13px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 18px rgba(0,0,0,.6)}
+.pin .nm small{display:block;font:800 13px var(--disp);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:rgba(255,255,255,.85)}
+.pin .nm b{display:block;font:900 clamp(26px,3.1vw,38px)/1 var(--disp);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pc .under{padding:12px 4px 0}
+.pc .under .t{font:700 26px var(--mono)}
+.pc.p1 .under .t{color:var(--purple)}
+.pc .under .g{color:var(--dim);font-size:14px}
+.pc.vac .pcard{background:transparent;border:2px dashed #2e3540}
+.pc.vac .pin{background:transparent}
+.pc.vac .nm{text-shadow:none} .pc.vac .nm b{color:#3a414c}
+.pc.me .under .t::after{content:"YOU";font:900 11px var(--disp);letter-spacing:.1em;background:var(--yellow);color:#1a1400;border-radius:2px;padding:2px 5px;margin-left:8px;vertical-align:middle}
+
+/* awards */
+.awards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:30px}
+.aw{background:#0e1014;border:1px solid #1d222a;border-top:3px solid var(--red);border-radius:4px;padding:12px 14px;min-width:0}
+.aw .k{font:800 11px var(--disp);letter-spacing:.18em;text-transform:uppercase;color:#ff5a64}
+.aw .w{font:900 20px/1.2 var(--disp);text-transform:uppercase;margin-top:4px;overflow-wrap:anywhere}
+.aw .d{font-size:13px;color:var(--dim)}
+
+/* board table */
+.lbt{margin-top:34px}
+.mtabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.mtabs .lbl{font:800 11px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-right:6px}
+.drv2 .stripe{height:34px}
+.drv2 .carl{display:block;font-size:12px;line-height:1.25;color:var(--faint);font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.tt td.hl{background:#1d222b!important}
+.tt th.hl{color:var(--ink)}
+.tt tr.me td{background:rgba(255,204,0,.1)!important}
+.tt tr.me td:first-child{box-shadow:inset 3px 0 0 var(--yellow)}
+.tt td.sb,.tt td.sb *{color:var(--purple);font-weight:700}
+.gapc{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.gapc .gb{display:block;width:72px;height:6px;background:#1b2028;border-radius:3px;position:relative}
+.gapc .gb i{position:absolute;left:0;top:0;bottom:0;background:var(--red);border-radius:0 3px 3px 0;min-width:2px}
+.nb{display:inline-block;font:900 10px/1 var(--disp);letter-spacing:.08em;background:var(--green);color:#03140a;padding:3px 5px;border-radius:2px;margin-left:6px;vertical-align:middle}
+.tyb{display:inline-block;font:700 10px/1 var(--mono);color:var(--faint);border:1px solid #2e3540;border-radius:2px;padding:2px 4px;margin-left:6px;vertical-align:middle}
+.wetb{display:inline-block;font:800 10px/1 var(--disp);letter-spacing:.08em;background:#163a5c;color:#9fd0ff;border-radius:2px;padding:3px 5px;margin-left:6px;vertical-align:middle}
+.tnote{font-size:13px;color:var(--faint);margin:10px 2px 0}
+.tnote .purple{font-weight:700}
+
+/* progression + cars */
+.duo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:30px}
+.chartp{padding:16px 18px}
+.chartp h3{margin:0;font:800 14px var(--disp);letter-spacing:.16em;text-transform:uppercase}
+.chartp .cs{font-size:13px;color:var(--faint);margin:2px 0 10px}
+.chartp svg{display:block;width:100%;height:auto}
+.carrow{display:grid;grid-template-columns:4px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.carrow:first-child{border-top:0}
+.carrow .sw{width:4px;height:30px;border-radius:2px}
+.carrow .cn{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carrow .cw{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carrow .ct{font:700 15px var(--mono);text-align:right} .carrow .cg{font:500 12px var(--mono);color:var(--faint);text-align:right}
+
+/* championship (white band) */
+.band.white .panel{background:#fff;border-color:#dde1e6}
+.band.white .tt th{color:#69717d}
+.band.white .tt td{background:#fff;color:#101317}
+.band.white .tt tr:nth-child(even) td{background:#eceef1}
+.band.white .code{color:#7a828e}
+.band.white .pos{background:#dce0e5;color:#101317}
+.band.white .pos.p1{background:var(--gold)} .band.white .pos.p2{background:var(--silver)} .band.white .pos.p3{background:var(--bronze)}
+.band.white .tt tr.me td{background:#fff3bf!important}
+.band.white .tt tr.me td:first-child{box-shadow:inset 3px 0 0 #e0a800}
+.band.white .dim{color:#4a525e} .band.white .faint{color:#7a828e}
+.strip{display:inline-flex;gap:3px}
+.strip span{display:inline-grid;place-items:center;width:26px;height:22px;border-radius:2px;font:700 11px var(--mono);background:#dde1e6;color:#3b434e}
+.strip .s1{background:var(--gold);color:#1a1400} .strip .s2{background:var(--silver);color:#111} .strip .s3{background:var(--bronze);color:#1c0e02}
+.strip .sx{background:transparent;color:#b4bac3}
+.striph{display:inline-flex;gap:3px} .striph span{width:26px;text-align:center;font-size:9px;letter-spacing:0}
+.band.white .tnote{color:#69717d}
+
+/* feed */
+.feed{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fi{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;background:#0e1014;border:1px solid #1b2028;border-radius:5px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+.fi:hover{border-color:var(--red)}
+.fi .ic{width:36px;height:36px;border-radius:4px;display:grid;place-items:center;font:900 15px var(--disp)}
+.fi.rec .ic{background:rgba(178,92,255,.22);color:var(--purple)} .fi.pb .ic{background:rgba(47,214,115,.16);color:var(--green)} .fi.new .ic{background:rgba(58,160,255,.18);color:var(--blue)}
+.fi .tx{font-size:14px;color:var(--dim);min-width:0} .fi .tx b{color:var(--ink)}
+.fi .tx .car{display:block;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fi .tm{font:700 15px var(--mono);text-align:right;white-space:nowrap}
+.fi .tm small{display:block;font:500 11px var(--ui);color:var(--faint);letter-spacing:.04em}
+.fi .tm .dl{font-size:12px;color:var(--green);font-weight:500}
+
+/* speed trap (red band) */
+.speed3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sp{position:relative;background:#000;border-radius:7px;padding:20px 20px 18px;overflow:hidden;min-width:0}
+.sp .rk{position:absolute;right:12px;top:-12px;font:900 120px/1 var(--disp);color:rgba(255,255,255,.09)}
+.sp .v{position:relative;font:900 58px/1 var(--disp)} .sp .u{font:800 13px var(--disp);letter-spacing:.2em;margin-left:4px}
+.sp .who{position:relative;font:900 20px var(--disp);text-transform:uppercase;margin-top:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp .wh{position:relative;font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.splist{display:grid;gap:6px;margin-top:14px}
+.spr{display:grid;grid-template-columns:30px 120px minmax(0,1fr) minmax(0,1fr) auto;gap:12px;align-items:center;background:rgba(0,0,0,.24);border-radius:4px;padding:8px 12px;font-size:14px}
+.spr .k{font:900 14px var(--disp);text-align:center}
+.spr .v{font:900 20px var(--disp)} .spr .v small{font:800 10px var(--disp);letter-spacing:.14em;margin-left:3px}
+.spr .x{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spr .m{font-family:var(--mono);text-align:right}
+.spnote{max-width:760px;margin:24px auto 0;text-align:center;font-size:13px;color:rgba(255,255,255,.85)}
+
+/* head to head */
+.h2h-pick{display:flex;gap:12px 16px;justify-content:center;align-items:center;flex-wrap:wrap}
+.h2h-pick .vs{font:900 18px var(--disp);color:var(--faint)}
+.h2h-pick select{border-width:2px} #h2a{border-color:var(--hA)} #h2b{border-color:var(--hB)}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:24px;margin:30px auto 6px;max-width:860px}
+.score .nm{font:900 clamp(20px,3vw,34px)/1.05 var(--disp);text-transform:uppercase;padding-bottom:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score .a{text-align:right;border-bottom:5px solid var(--hA)} .score .b{border-bottom:5px solid var(--hB)}
+.score .n{font:900 clamp(52px,8vw,92px)/.9 var(--disp);text-align:center;white-space:nowrap}
+.score .n span{color:var(--faint);padding:0 .12em}
+.score-sub{text-align:center;color:var(--dim);font-size:14px;margin-bottom:16px}
+.h2leg{display:flex;justify-content:center;gap:18px;font-size:13px;color:var(--dim);margin:6px 0 4px}
+.h2leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.h2r{display:grid;grid-template-columns:minmax(110px,170px) 92px minmax(0,1fr) 92px 70px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid #1b2028;font-size:14px}
+.h2r.h{border-top:0;font:700 11px var(--ui);letter-spacing:.18em;text-transform:uppercase;color:var(--faint);padding-bottom:2px}
+.h2r .tk{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h2r .tk a{color:inherit;text-decoration:none} .h2r .tk a:hover{color:var(--red)}
+.h2r .ta{font-family:var(--mono);text-align:right} .h2r .tb{font-family:var(--mono)}
+.h2r .w{font-weight:700;color:var(--ink)} .h2r .l{color:var(--faint)}
+.h2r .bar{position:relative;height:16px}
+.h2r .bar::before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:#3a414c}
+.h2r .bar i{position:absolute;top:0;height:100%;min-width:3px}
+.h2r .bar i.a{right:50%;background:var(--hA);border-radius:4px 0 0 4px}
+.h2r .bar i.b{left:50%;background:var(--hB);border-radius:0 4px 4px 0}
+.h2r .bar em{position:absolute;top:50%;transform:translateY(-50%);font:500 12px var(--mono);font-style:normal;color:var(--dim);white-space:nowrap}
+.secd{display:inline-flex;gap:3px}
+.secd span{width:20px;height:18px;border-radius:2px;font:700 10px var(--mono);display:grid;place-items:center;color:#fff;background:#262c35}
+.secd .a{background:var(--hA)} .secd .b{background:var(--hB)}
+
+.tip{position:fixed;z-index:100;pointer-events:none;background:#0b0d10;border:1px solid #2e3540;border-radius:5px;padding:7px 10px;font-size:13px;line-height:1.4;color:var(--ink);max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.55);opacity:0;transition:opacity .08s}
+.tip.on{opacity:1}
+
+footer{margin:0 auto;padding:40px 16px 60px;color:var(--faint);font-size:13px;text-align:center}
 footer a{color:var(--dim)}
 
 @media (max-width:900px){
   .live{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
   .pit{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .joinbar,.charts{grid-template-columns:1fr}
+  .joinbar,.charts,.duo,.feed{grid-template-columns:1fr}
+  .awards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rec-hero{grid-template-columns:1fr;text-align:center}
+  .rh-meta,.rh-foot{justify-content:center}
+  .speed3{grid-template-columns:1fr}
+  .h2r{grid-template-columns:minmax(80px,1fr) 78px minmax(0,1.2fr) 78px}
+  .h2r .sx{display:none}
 }
+@media (max-width:640px){
+  .podium{grid-template-columns:1fr}
+  .pc.p1,.pc.p2,.pc.p3{order:0}
+  .pc.p1 .pin,.pin{height:180px}
+  .lb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .spr{grid-template-columns:26px 96px minmax(0,1fr) auto} .spr .hide-sm{display:none}
+  .tb-status .l,.tb-status small{display:none} .tb-status .s{display:inline}
+  .tb-status{letter-spacing:.06em;gap:5px} .tb-status small.s{letter-spacing:0}
+  .tb-in{gap:6px} .tb-links{gap:2px} .tb-links a{padding:9px 7px;font-size:12px;letter-spacing:.04em}
+}
+@media (max-width:400px){ .tb-logo span{display:none} }
 @media (max-width:560px){
   .logo .num{font-size:50px} .logo .acc{font-size:24px}
-  .statusbox{align-items:flex-start}
   .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .cell .v{font-size:19px}
-  .recs,.cards{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr}
   .ev{grid-template-columns:84px 24px 1fr}
   .gbar{grid-template-columns:110px 1fr auto}
   .tt{font-size:14px}
   .hide-sm{display:none}
   h2{flex-wrap:wrap;row-gap:2px} h2 .sub{flex-basis:100%;padding-left:30px}
+  .cd div{min-width:64px} .cd b{font-size:36px}
+  .awards{grid-template-columns:1fr}
+  .h2r{grid-template-columns:minmax(70px,1fr) 70px minmax(0,1fr) 70px;gap:8px;font-size:13px}
+  .h2r .bar em{display:none}
 }
 </style>
 </head>
 <body>
 <div class="kerb"></div>
-<div class="wrap">
+<nav class="topbar" aria-label="Main">
+  <div class="tb-in">
+    <a class="tb-logo" href="#paddock">406<span>ACC</span></a>
+    <div class="tb-links"><a href="#paddock" data-v="paddock">Paddock</a><a href="#lb" data-v="lb">Leaderboards</a></div>
+    <span class="tb-status" id="tbs" title=""><i></i><span class="l">Loading</span><span class="s">...</span><small id="upd"></small><small id="upd-s" class="s"></small></span>
+  </div>
+</nav>
+
+<div id="v-paddock">
+<div class="wrap" id="paddock">
   <header class="hero">
     <div>
       <div class="logo"><span class="num">406</span><span class="acc">ACC</span></div>
       <div class="tag">Assetto Corsa Competizione &middot; the 406 paddock</div>
       <div id="demo" style="margin-top:10px"></div>
     </div>
-    <div class="statusbox">
-      <span class="pill" id="pill"><i></i><span>Loading</span></span>
-      <span class="upd" id="upd"></span>
-    </div>
   </header>
 
   <section class="live" id="live"></section>
   <div class="joinbar">
-    <div class="panel accent join">
+    <div class="panel accent join" id="join">
       <h3>How to join</h3>
       <ol>
         <li>Open <b>Assetto Corsa Competizione</b> on PC (Steam).</li>
@@ -254,25 +505,23 @@ footer a{color:var(--dim)}
       <div id="ontrack"></div>
     </div>
   </div>
+  <div id="hotstrip"></div>
 
   <nav class="jump">
-    <a href="#standings">Standings</a><a href="#records">Lap records</a><a href="#results">Results</a><a href="#drivers">Drivers</a>
-    <a href="#honours">Honours</a><a href="#garage">Garage</a><a href="#chronicle">Chronicle</a><a href="#pitwall">Pit wall</a>
+    <a href="#results">Results</a><a href="#standings">Race championship</a><a href="#chronicle">Chronicle</a><a href="#drivers">Drivers</a>
+    <a href="#honours">Honours</a><a href="#garage">Garage</a><a href="#when-h">When we race</a><a href="#ledger-h">Ledger</a><a href="#pitwall">Pit wall</a>
   </nav>
 
-  <h2 id="ledger-h">The ledger <span class="sub">everything the 406 has driven</span></h2>
-  <section class="tiles" id="ledger" style="margin-top:12px"></section>
+  <h2 id="results">Results <span class="sub">the latest sessions, newest first</span></h2>
+  <p class="lead">Lap times and track records live on <a href="#lb">Leaderboards</a>. This page is races, people and the server.</p>
+  <section class="sessions" id="sessions"></section>
 
-  <h2 id="standings">Championship <span class="sub">race points 25-18-15-12-10-8-6-4-2-1</span></h2>
+  <h2 id="standings">Race championship <span class="sub">race points 25-18-15-12-10-8-6-4-2-1</span></h2>
   <p class="lead">Every race with at least two cars counts. Poles come from qualifying, fastest laps from the race.</p>
   <section class="panel scroll" id="standings-t" style="padding:6px 10px"></section>
 
-  <h2 id="records">Lap records <span class="sub">fastest valid lap at each track</span></h2>
-  <p class="lead">Any session counts, practice included. Cut laps don't. <span class="purple">Purple</span> is the best ever, like the in-game timing screen.</p>
-  <section class="recs" id="recs"></section>
-
-  <h2 id="results">Results <span class="sub">the latest sessions, newest first</span></h2>
-  <section class="sessions" id="sessions"></section>
+  <h2 id="chronicle">Chronicle <span class="sub">wins, debuts and milestones</span></h2>
+  <section class="panel chron" id="chron"></section>
 
   <h2 id="drivers">Drivers <span class="sub">the 406 grid</span></h2>
   <section class="cards" id="cards"></section>
@@ -286,8 +535,8 @@ footer a{color:var(--dim)}
   <h2 id="when-h">When we race <span class="sub">sessions by weekday and hour, in your time zone</span></h2>
   <section class="panel heatwrap"><div class="hgrid" id="heat"></div></section>
 
-  <h2 id="chronicle">Chronicle <span class="sub">wins, records, debuts and milestones</span></h2>
-  <section class="panel chron" id="chron"></section>
+  <h2 id="ledger-h">The ledger <span class="sub">everything the 406 has driven, all time</span></h2>
+  <section class="tiles" id="ledger" style="margin-top:12px"></section>
 
   <h2 id="pitwall">Pit wall <span class="sub">how the server itself is doing, last 7 days</span></h2>
   <section class="pit" id="pit"></section>
@@ -295,11 +544,99 @@ footer a{color:var(--dim)}
     <section class="panel chart"><h3>Connected</h3><div class="cs">Drivers and spectators on the server. Red bands: server down.</div><div id="ch-conn"></div></section>
     <section class="panel chart"><h3>Memory</h3><div class="cs">RAM used by the server (MB).</div><div id="ch-ram"></div></section>
   </div>
-
-  <footer>
-    Updated by the server PC every few minutes &middot; <a href="?demo" id="demolink">see it with sample data</a>
-  </footer>
 </div>
+</div>
+
+<div id="v-lb" hidden>
+  <section class="band black">
+    <div class="bhead">
+      <div class="ghost" data-word="Leaderboards"></div>
+      <h2 class="btitle">Leaderboards</h2>
+      <p class="bsub">Hot laps, sectors and speed for the 406 crew. Every valid lap on the server counts, practice included. Cut laps don't.</p>
+      <div id="demo2" style="position:relative;margin-top:10px"></div>
+    </div>
+    <div class="wrap">
+      <div class="lb-stats" id="lb-stats"></div>
+      <div class="lb-ctl">
+        <label class="mesel" id="mewrap"><span>I am</span><select id="me" aria-label="Pick your name to highlight your times"></select></label>
+        <div class="pills" id="clsp"></div>
+      </div>
+      <div class="tpick">
+        <button class="chev" data-scroll="-1" aria-label="Scroll tracks left">&lsaquo;</button>
+        <div class="tp" id="tp" role="tablist" aria-label="Tracks"></div>
+        <button class="chev" data-scroll="1" aria-label="Scroll tracks right">&rsaquo;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band red" id="lb-rec"><div class="ghost" data-word="Track record"></div><div class="wrap" id="lb-rec-in"></div></section>
+
+  <section class="band black" id="lb-board">
+    <div class="bhead">
+      <div class="ghost" id="g-track"></div>
+      <h2 class="btitle">Hot lap leaderboard</h2>
+      <p class="bsub" id="lb-board-sub"></p>
+    </div>
+    <div class="wrap">
+      <div id="lb-target"></div>
+      <div class="podium narrow" id="lb-podium"></div>
+      <div class="awards" id="lb-awards"></div>
+      <div class="lbt">
+        <div class="mtabs" id="lb-mtabs"></div>
+        <div class="panel scroll" style="padding:6px 10px" id="lb-table"></div>
+        <p class="tnote"><span class="purple">Purple</span> is the best on this board. S1&ndash;S3 are each driver's best sectors here, from any valid lap, and the ideal lap adds them up. Consistency is the spread of their best run of 5+ steady laps (valid and within 107% of that run's best). Speed is the lap's average: track length &divide; lap time.</p>
+      </div>
+      <div class="duo">
+        <section class="panel chartp"><h3>Record progression</h3><div class="cs" id="lb-prog-s"></div><div id="lb-prog"></div></section>
+        <section class="panel chartp"><h3>Fastest by car</h3><div class="cs">The best lap in each car model here.</div><div id="lb-cars"></div></section>
+      </div>
+    </div>
+  </section>
+
+  <section class="band white" id="lb-champ">
+    <div class="bhead">
+      <div class="ghost" data-word="Time attack"></div>
+      <h2 class="btitle">Hot lap championship</h2>
+      <p class="bsub">Every track's leaderboard scores like a race: 25-18-15-12-10-8-6-4-2-1. A track counts once two drivers have a time there. Pace is your lap as a % of each track's record, averaged (100% means you hold them all).</p>
+    </div>
+    <div class="wrap"><div class="panel scroll" style="padding:6px 10px" id="lb-champ-t"></div><p class="tnote" id="lb-champ-n"></p></div>
+  </section>
+
+  <section class="band black" id="lb-feed">
+    <div class="bhead">
+      <div class="ghost" data-word="Hot laps"></div>
+      <h2 class="btitle">Fresh times</h2>
+      <p class="bsub">The latest personal bests and records, newest first. Click one to open that track.</p>
+    </div>
+    <div class="wrap"><div class="feed" id="lb-feed-l"></div></div>
+  </section>
+
+  <section class="band red" id="lb-speed">
+    <div class="bhead">
+      <div class="ghost" data-word="Speed trap"></div>
+      <h2 class="btitle">Speed trap</h2>
+      <p class="bsub">The fastest laps ever driven on the server, by average speed. Long fast tracks like Monza and Spa rule this one.</p>
+    </div>
+    <div class="wrap narrow" id="lb-speed-in"></div>
+  </section>
+
+  <section class="band black" id="lb-h2h">
+    <div class="bhead">
+      <div class="ghost" data-word="Head to head"></div>
+      <h2 class="btitle">Head to head</h2>
+      <p class="bsub">Pick two drivers. Every track you've both set a time at, who's quicker and by how much, sector by sector.</p>
+    </div>
+    <div class="wrap">
+      <div class="h2h-pick" id="h2h-pick"><select id="h2a" aria-label="Driver A"></select><span class="vs">VS</span><select id="h2b" aria-label="Driver B"></select></div>
+      <div id="h2h-out"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Updated by the server PC every few minutes &middot; <a href="?demo" id="demolink">see it with sample data</a>
+</footer>
+<div class="tip" id="tip" role="tooltip"></div>
 
 <script>
 (function(){
@@ -307,15 +644,19 @@ footer a{color:var(--dim)}
   var DEMO = /[?&]demo\b/.test(location.search);
   var SRC = DEMO ? "data.sample.json" : "data.json";
   var REFRESH = 90000;
-  var D = null;
+  var D = null, VIEW = null;
   function $(id){ return document.getElementById(id); }
   function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
   function n0(x){ return (x || 0).toLocaleString(); }
   function lap(ms){ if (!ms) return "&ndash;"; var m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return (m ? m + ":" + (s < 10 ? "0" : "") : "") + s.toFixed(3); }
+  function lapTxt(ms){ return lap(ms).replace("&ndash;", "-"); }
   function secs(ms){ return ms ? (ms / 1000).toFixed(3) : "&ndash;"; }
+  function gapS(ms){ return "+" + (ms / 1000).toFixed(3); }
   function race(ms){ if (!ms) return "&ndash;"; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = (ms % 60000) / 1000; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s.toFixed(3); }
   function dt(iso){ return iso ? new Date(iso) : null; }
+  function tms(iso){ return iso ? new Date(iso).getTime() : 0; }
   function dshort(iso){ var d = dt(iso); return d ? d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""; }
+  function dnum(iso){ var d = dt(iso); return d ? d.toLocaleDateString(undefined, { day: "2-digit", month: "2-digit", year: "numeric" }) : ""; }
   function dlong(iso){ var d = dt(iso); return d ? d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + " " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : ""; }
   function ago(ms){ var s = Math.max(0, (Date.now() - ms) / 1000); if (s < 90) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; if (s < 86400 * 2) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " days ago"; }
   function dur(ms){ var m = Math.floor(ms / 60000); if (m < 60) return m + " min"; var h = Math.floor(m / 60); if (h < 48) return h + " h " + (m % 60) + " min"; return Math.floor(h / 24) + " d " + (h % 24) + " h"; }
@@ -338,39 +679,53 @@ footer a{color:var(--dim)}
   function carColor(m){ return CARS[m] ? BRAND[CARS[m][1]] : "#6b7480"; }
   var SESS = { P: "Practice", Q: "Qualifying", R: "Race", FP: "Practice" };
   var GROUP = { GT3: "GT3", GT4: "GT4", GT2: "GT2", GTC: "Cup cars", TCX: "TCX", FreeForAll: "Any car" };
-  function trackName(k){ var t = (D.tracks || []).filter(function(x){ return x.key === k; })[0]; return t ? t.name : k; }
+  function trackObj(k){ return (D.tracks || []).filter(function(x){ return x.key === k; })[0] || null; }
+  function trackName(k){ var t = trackObj(k); if (t) return t.name; var S = D.server || {}; return S.track === k && S.trackName ? S.trackName : k; }
+  function trackKm(k){ var t = trackObj(k); if (t && t.km) return t.km; var S = D.server || {}; return S.track === k ? (S.trackKm || 0) : 0; }
+
+  // Server status for the top bar (shown on both tabs): [class, label, short label for phones].
+  function status(){
+    var S = D.server || {}, stale = Date.now() - D.updated > 20 * 60000;
+    if (stale) return ["warn", "No recent update", "Stale"];
+    if (S.online && S.answering) return ["on", "Server live", "Live"];
+    if (S.online) return ["warn", "Not answering", "No reply"];
+    return ["off", "Offline", "Offline"];
+  }
+  // upd = "updated 4 min ago" (desktop); updShort = "4m" (phones, next to the short word).
+  function setStatus(cls, long, short, upd, updShort){
+    var b = $("tbs");
+    b.className = "tb-status " + cls; b.querySelector(".l").textContent = long; b.querySelector(".s").textContent = short;
+    $("upd").textContent = upd ? "· " + upd : ""; $("upd-s").textContent = updShort ? "· " + updShort : ""; b.title = long + (upd ? ", " + upd : "");
+  }
+  function agoShort(ms){ var s = Math.max(0, (Date.now() - ms) / 1000); if (s < 90) return "now"; if (s < 3600) return Math.round(s / 60) + "m"; if (s < 86400 * 2) return Math.round(s / 3600) + "h"; return Math.round(s / 86400) + "d"; }
 
   function render(){
-    var S = D.server || {};
-    $("demo").innerHTML = (DEMO || D.demo) ? '<span class="demo-flag">Sample data, not the real server</span>' : "";
+    var flag = (DEMO || D.demo) ? '<span class="demo-flag">Sample data, not the real server</span>' : "";
+    $("demo").innerHTML = flag; $("demo2").innerHTML = flag;
     $("demolink").textContent = DEMO ? "back to the real server" : "see it with sample data";
-    $("demolink").href = DEMO ? "./" : "?demo";
+    $("demolink").href = DEMO ? "./" + location.hash : "?demo" + location.hash;
+    pickClass();
     renderLive();
-    renderLedger(); renderStandings(); renderRecords(); renderSessions(); renderDrivers(); renderHonours(); renderGarage(); renderHeat(); renderChron(); renderPit();
+    renderHotStrip(); renderSessions(); renderStandings(); renderChron(); renderDrivers(); renderHonours(); renderGarage(); renderHeat(); renderLedger(); renderPit();
+    renderLb();
   }
 
   function renderLive(){
-    var S = D.server || {}, stale = Date.now() - D.updated > 20 * 60000;
-    var pill = $("pill"), cls = "pill ", txt;
-    if (stale) { cls += "warn"; txt = "No recent update"; }
-    else if (S.online && S.answering) { cls += "on"; txt = "Server live"; }
-    else if (S.online) { cls += "warn"; txt = "Not answering"; }
-    else { cls += "off"; txt = "Offline"; }
-    pill.className = cls; pill.querySelector("span").textContent = txt;
-    $("upd").textContent = "updated " + ago(D.updated);
+    var S = D.server || {}, st = status();
+    setStatus(st[0], st[1], st[2], "updated " + ago(D.updated), agoShort(D.updated));
     var fmt = (S.format || []).map(function(f){ return (f.type === "R" ? "R" : f.type === "Q" ? "Q" : "P") + f.mins; }).join(" · ");
     var wx = (S.temp != null ? S.temp + "°C" : "") + (S.rain > 0 ? ", rain " + Math.round(S.rain * 100) + "%" : S.clouds != null ? (S.clouds >= 0.6 ? ", overcast" : S.clouds >= 0.3 ? ", some cloud" : ", clear skies") : "");
     var up = S.online && S.startedAt ? dur(Date.now() - new Date(S.startedAt).getTime()) : "&ndash;";
     var sess = S.session ? (SESS[S.session] || S.session) : (S.online ? "Waiting for drivers" : "&ndash;");
     if (S.phase && S.session) sess = (SESS[S.session] || S.session);
     var cells = [
-      ["Track", esc(S.trackName || "&ndash;"), S.trackKm ? S.trackKm.toFixed(3) + " km" : "", "wide"],
+      ["Track", S.track ? '<a href="#lb/' + esc(S.track) + '">' + esc(S.trackName || S.track) + '</a>' : "&ndash;", S.trackKm ? S.trackKm.toFixed(3) + " km" : "", "wide"],
       ["On the server", (S.online ? S.connections : 0) + '<span class="faint" style="font-size:15px"> / ' + (S.slots || 30) + "</span>", "drivers + spectators", ""],
       ["Car class", esc(GROUP[S.carGroup] || S.carGroup || "&ndash;"), "", ""],
       ["Session", esc(sess), S.phase ? esc(S.phase) : "", ""],
       ["Weekend format", esc(fmt || "&ndash;"), "minutes: practice, qualifying, race", ""],
       ["Weather", esc(wx || "&ndash;"), S.randomness != null ? (S.randomness >= 4 ? "changeable" : "settled") : "", ""],
-      ["Up for", up, S.online ? "since " + dlong(S.startedAt) : "", ""]
+      ["Running for", up, S.online ? "since " + dlong(S.startedAt) : "", ""]
     ];
     $("live").innerHTML = cells.map(function(c){ return '<div class="cell ' + c[3] + '"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="s">' + (c[2] || "&nbsp;") + '</div></div>'; }).join("");
     $("joinname").textContent = S.name || "406 ACC Server";
@@ -380,6 +735,17 @@ footer a{color:var(--dim)}
     else if (on.length) $("ontrack").innerHTML = '<div class="chips">' + on.map(function(o){ return '<span class="chip"><span class="bar" style="background:' + carColor(o.model) + '"></span>' + esc(o.name) + ' <small>' + esc(carName(o.model)) + '</small></span>'; }).join("") + '</div>';
     else if (S.connections) $("ontrack").innerHTML = '<span class="dim"><b class="green">' + S.connections + '</b> connected. Names show up here once the server writes them to its log.</span>';
     else $("ontrack").innerHTML = '<span class="dim">Nobody yet. The track is all yours.</span>';
+  }
+
+  // Paddock's one bridge to Leaderboards: just the record at the server's current track
+  // (the podium and the full board live on the Leaderboards tab).
+  function renderHotStrip(){
+    var S = D.server || {}, k = S.track || (lbTrackList()[0]);
+    if (!k) { $("hotstrip").innerHTML = ""; return; }
+    var rows = timed(rowsFor(trackObj(k))), r = rows[0];
+    var txt = r ? 'Record <span class="mono">' + lap(r.ms) + '</span> by <b>' + esc(r.who) + '</b> &middot; ' + plural(rows.length, "driver") + ' on the board'
+      : "No times here yet. The first valid lap sets the record.";
+    $("hotstrip").innerHTML = '<a class="panel hotstrip" href="#lb/' + esc(k) + '"><span class="hs-k">Hot laps</span><span class="hs-t">' + esc(trackName(k)) + '</span><span class="hs-r">' + txt + '</span><span class="hs-go">Leaderboards &rsaquo;</span></a>';
   }
 
   function renderLedger(){
@@ -404,23 +770,11 @@ footer a{color:var(--dim)}
     $("standings-t").innerHTML = h + '</tbody></table>';
   }
 
-  function renderRecords(){
-    var ts = (D.tracks || []).filter(function(t){ return t.record; });
-    if (!ts.length) { $("recs").innerHTML = '<div class="panel" style="grid-column:1/-1">' + emptyBox("No lap records yet", "Drive one clean lap anywhere and it's yours.") + '</div>'; return; }
-    $("recs").innerHTML = ts.map(function(t){
-      var r = t.record, sec = t.sectors || [];
-      var secs3 = [0, 1, 2].map(function(i){ var s = sec[i]; return '<div><div class="k">S' + (i + 1) + '</div><div class="v">' + (s ? secs(s.ms) : "&ndash;") + '</div><div class="w">' + (s ? esc(s.who) : "") + '</div></div>'; }).join("");
-      var top = (t.top || []).slice(0, 5).map(function(x, i){ return '<tr><td><span class="faint mono">' + (i + 1) + '</span>&nbsp; ' + esc(x.who) + ' <span class="faint" style="font-size:12px">' + esc(carName(x.model)) + '</span></td><td class="r ' + (i === 0 ? "purple" : "") + '">' + lap(x.ms) + '</td></tr>'; }).join("");
-      return '<div class="panel accent rec"><div class="tn">' + esc(t.name) + '</div><div class="tl">' + (t.km ? t.km.toFixed(3) + " km &middot; " : "") + n0(t.laps) + ' laps &middot; ' + t.sessions + ' sessions</div>' +
-        '<div class="time">' + lap(r.ms) + '</div><div class="by"><b>' + esc(r.who) + '</b> &middot; ' + esc(carName(r.model)) + ' &middot; ' + dshort(r.t) + '</div>' +
-        '<div class="sect">' + secs3 + '</div><table class="mini">' + top + '</table>' +
-        (t.theo ? '<div class="theo">Best sectors combined: <span class="mono">' + lap(t.theo) + '</span> (' + ((r.ms - t.theo) / 1000).toFixed(3) + ' s still on the table)</div>' : "") + '</div>';
-    }).join("");
-  }
-
   function renderSessions(){
     var ss = (D.recent || []).slice().reverse();
     if (!ss.length) { $("sessions").innerHTML = '<div class="panel">' + emptyBox("No sessions yet", "Results appear here when a session with at least one driver finishes.") + '</div>'; return; }
+    // Open the newest race (a later practice shouldn't hide the result everyone cares about); else the newest session.
+    var openAt = 0; for (var k = 0; k < ss.length; k++) if (ss[k].type === "R") { openAt = k; break; }
     $("sessions").innerHTML = ss.map(function(s, i){
       var isR = s.type === "R", rows = s.rows || [];
       var win = rows[0] ? (isR ? "Winner " : s.type === "Q" ? "Pole " : "Fastest ") + "<b>" + esc(rows[0].who) + "</b>" : "";
@@ -431,7 +785,7 @@ footer a{color:var(--dim)}
           '</td><td class="r mono ' + (fast ? "purple" : "") + '">' + lap(r.best) + '</td>' + (isR ? '<td class="r mono">' + race(r.total) + '</td>' : "") + '<td class="r mono dim">' + (r.gap || "") + '</td><td class="c mono hide-sm">' + (r.pens ? '<span class="yellow">' + r.pens + '</span>' : "") + '</td></tr>';
       });
       t += '</tbody></table>';
-      return '<details class="panel sess"' + (i === 0 ? " open" : "") + '><summary><span class="badge ' + s.type + '">' + (SESS[s.type] || s.type) + '</span>' + (s.wet ? '<span class="badge wet">Wet</span>' : "") +
+      return '<details class="panel sess"' + (i === openAt ? " open" : "") + '><summary><span class="badge ' + s.type + '">' + (SESS[s.type] || s.type) + '</span>' + (s.wet ? '<span class="badge wet">Wet</span>' : "") +
         '<span class="st">' + esc(s.trackName) + '</span><span class="sd">' + dlong(s.t) + ' &middot; ' + rows.length + ' car' + (rows.length === 1 ? "" : "s") + '</span><span class="win">' + win + '</span></summary><div class="body scroll">' + t + '</div></details>';
     }).join("");
   }
@@ -442,28 +796,29 @@ footer a{color:var(--dim)}
     $("cards").innerHTML = ds.map(function(d){
       var clean = d.laps ? Math.round(100 * d.valid / d.laps) : 0;
       var pens = d.pens ? Object.keys(d.penKinds || {}).map(function(k){ return k.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase() + " " + d.penKinds[k]; }).join(", ") : "none";
-      var pbs = (d.pb || []).map(function(p){ return '<tr><td>' + esc(trackName(p.track)) + ' <span class="faint" style="font-size:12px">' + esc(carName(p.model)) + '</span></td><td class="r ' + (p.rec ? "purple" : "green") + '">' + lap(p.ms) + '</td></tr>'; }).join("");
+      var pbs = (d.pb || []).map(function(p){ return '<tr><td><a href="#lb/' + esc(p.track) + '">' + esc(trackName(p.track)) + '</a> <span class="faint" style="font-size:12px">' + esc(carName(p.model)) + '</span></td><td class="r ' + (p.rec ? "purple" : "green") + '">' + lap(p.ms) + '</td></tr>'; }).join("");
       return '<div class="panel card"><div class="top"><div class="avatar" style="background:' + carColor(d.favCar) + ';color:' + (carColor(d.favCar) === "#d9d9d9" || carColor(d.favCar) === "#d8b400" || carColor(d.favCar) === "#b9bec7" ? "#111" : "#fff") + '">' + esc(d.short) + '</div><div style="min-width:0"><div class="nm">' + esc(d.name) + '</div><div class="sub">' +
-        (d.races ? d.points + " pts &middot; " : "") + 'last on track ' + dshort(d.last) + '</div></div></div>' +
-        '<div class="stats"><div><div class="n">' + d.wins + '</div><div class="l">Wins</div></div><div><div class="n">' + d.podiums + '</div><div class="l">Podiums</div></div><div><div class="n">' + d.poles + '</div><div class="l">Poles</div></div><div><div class="n ' + (d.records ? "purple" : "") + '">' + d.records + '</div><div class="l">Records</div></div>' +
-        '<div><div class="n">' + n0(d.laps) + '</div><div class="l">Laps</div></div><div><div class="n">' + n0(Math.round(d.km)) + '</div><div class="l">km</div></div><div><div class="n">' + d.hours.toFixed(1) + '</div><div class="l">Hours</div></div><div><div class="n">' + clean + '%</div><div class="l">Clean laps</div></div></div>' +
-        '<div class="facts"><span>Favourite car</span><b>' + esc(carName(d.favCar)) + '</b><span>Favourite track</span><b>' + esc(trackName(d.favTrack)) + '</b><span>Best finish</span><b>' + (d.best ? "P" + d.best : "&ndash;") + (d.avg != null ? ' <span class="faint">(avg ' + d.avg.toFixed(1) + ')</span>' : "") + '</b><span>Penalties</span><b>' + esc(pens) + '</b><span>First race day</span><b>' + dshort(d.first) + '</b></div>' +
-        (pbs ? '<details class="pbs"><summary>Personal bests (' + d.pb.length + ')</summary><table>' + pbs + '</table></details>' : "") + '</div>';
+        (d.races ? d.points + " race pts &middot; " : "") + 'last on track ' + dshort(d.last) + '</div></div></div>' +
+        '<div class="stats"><div><div class="n">' + d.wins + '</div><div class="l">Wins</div></div><div><div class="n">' + d.podiums + '</div><div class="l">Podiums</div></div><div><div class="n">' + d.poles + '</div><div class="l">Poles</div></div><div><div class="n">' + n0(d.sessions) + '</div><div class="l">Sessions</div></div>' +
+        '<div><div class="n">' + n0(d.laps) + '</div><div class="l">Laps</div></div><div><div class="n">' + n0(Math.round(d.km)) + '</div><div class="l">km</div></div><div><div class="n">' + d.hours.toFixed(1) + '</div><div class="l">Hours</div></div><div><div class="n">' + clean + '%</div><div class="l">Valid laps</div></div></div>' +
+        '<div class="facts"><span>Favourite car</span><b>' + esc(carName(d.favCar)) + '</b><span>Favourite track</span><b>' + esc(trackName(d.favTrack)) + '</b><span>Best finish</span><b>' + (d.best ? "P" + d.best : "&ndash;") + (d.avg != null ? ' <span class="faint">(avg ' + d.avg.toFixed(1) + ')</span>' : "") + '</b><span>Penalties</span><b>' + esc(pens) + '</b><span>First on track</span><b>' + dshort(d.first) + '</b></div>' +
+        (pbs ? '<details class="pbs"><summary>Personal bests (' + plural(d.pb.length, "track") + ')</summary><table>' + pbs + '</table></details>' : "") + '</div>';
     }).join("");
   }
 
   function renderHonours(){
     var ds = (D.drivers || []).slice();
     if (!ds.length) { $("hon").innerHTML = '<div class="panel" style="grid-column:1/-1">' + emptyBox("No titles yet", "Honours are handed out once people start driving.") + '</div>'; return; }
-    function top(key, min){ var c = ds.filter(function(d){ return (typeof key === "function" ? key(d) : d[key]) > (min || 0); }); c.sort(function(a, b){ return (typeof key === "function" ? key(b) - key(a) : b[key] - a[key]); }); return c[0]; }
-    function low(key, filt){ var c = ds.filter(filt); c.sort(function(a, b){ return key(a) - key(b); }); return c[0]; }
+    // Leader of a stat; ties share the title ("Lola L. & Rick R.") instead of one name winning by sort order.
+    function lead(c, val){ if (!c.length) return null; var best = val(c[0]), tied = c.filter(function(d){ return val(d) === best; }); var o = Object.create(c[0]); o.name = tied.map(function(d){ return d.name; }).join(" & "); o.tied = tied.length; return o; }
+    function top(key, min){ var f = typeof key === "function" ? key : function(d){ return d[key]; }; var c = ds.filter(function(d){ return f(d) > (min || 0); }); c.sort(function(a, b){ return f(b) - f(a); }); return lead(c, f); }
+    function low(key, filt){ var c = ds.filter(filt); c.sort(function(a, b){ return key(a) - key(b); }); return lead(c, key); }
     var list = [];
     var x;
-    if ((x = top("points"))) list.push(["Championship leader", x.name, x.points + " points"]);
+    // Race points and lap records are left out on purpose: the Race championship table and the Leaderboards tab cover them.
     if ((x = top("wins"))) list.push(["Winningest", x.name, x.wins + " win" + (x.wins === 1 ? "" : "s")]);
-    if ((x = top("records"))) list.push(["Record breaker", x.name, x.records + " track record" + (x.records === 1 ? "" : "s")]);
     if ((x = top("poles"))) list.push(["Pole sitter", x.name, x.poles + " pole" + (x.poles === 1 ? "" : "s")]);
-    if ((x = top("laps"))) list.push(["Iron man", x.name, n0(x.laps) + " laps, " + n0(Math.round(x.km)) + " km"]);
+    if ((x = top("laps"))) list.push(["Iron man", x.name, n0(x.laps) + " laps" + (x.tied > 1 ? " each" : ", " + n0(Math.round(x.km)) + " km")]);
     if ((x = low(function(d){ return d.pens / d.laps; }, function(d){ return d.laps >= 30; }))) list.push(["Mr Clean", x.name, (x.pens ? (100 * x.pens / x.laps).toFixed(1) + " penalties per 100 laps" : "no penalties at all")]);
     if ((x = top(function(d){ return d.laps ? 100 * (d.laps - d.valid) / d.laps : 0; }, 0))) list.push(["Track limits enjoyer", x.name, Math.round(100 * (x.laps - x.valid) / x.laps) + "% of laps invalidated"]);
     if ((x = top("fl"))) list.push(["Purple patch", x.name, x.fl + " fastest race lap" + (x.fl === 1 ? "" : "s")]);
@@ -495,7 +850,9 @@ footer a{color:var(--dim)}
   function renderChron(){
     var ev = (D.chronicle || []).slice().reverse();
     if (!ev.length) { $("chron").innerHTML = emptyBox("Nothing written yet", "The first race will be the first entry."); return; }
-    var icon = { record: "⏱", win: "1", debut: "+", milestone: "★", first: "▶" };
+    var icon = { win: "1", debut: "+", milestone: "★", first: "▶" };
+    // Record-breaking lives on Leaderboards (Fresh times + record progression), so it's not repeated here.
+    ev = ev.filter(function(e){ return e.kind !== "record"; });
     $("chron").innerHTML = ev.slice(0, 40).map(function(e){ return '<div class="ev ' + e.kind + '"><span class="when">' + dshort(e.t) + '</span><span class="ic">' + (icon[e.kind] || "•") + '</span><span>' + esc(e.text) + '</span></div>'; }).join("");
   }
 
@@ -531,14 +888,456 @@ footer a{color:var(--dim)}
       '<text x="' + (W - P) + '" y="12" fill="#68717e" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">max ' + max + '</text></svg>';
   }
 
+  // ======================= LEADERBOARDS =======================
+  // Everything here is worked out from data.json's per-track boards (one row per driver
+  // and car class: best lap + its splits, best sectors, laps, consistency) and the PB feed.
+  var LB = { track: null, metric: "lap", cls: null, a: null, b: null };
+  var POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
+  // "I am" pick, remembered per browser (sample data keeps its own, so it never leaks into the real page).
+  var ME_KEY = DEMO ? "acc406.me.demo" : "acc406.me", ME_RAW = null, ME = null;
+  try { ME_RAW = localStorage.getItem(ME_KEY) || null; } catch (e) {}
+  function syncMe(){ ME = ME_RAW && (D.drivers || []).some(function(d){ return d.name === ME_RAW; }) ? ME_RAW : null; }
+  var NEW_MS = 3 * 86400000;
+  function isMe(name){ return !!ME && name === ME; }
+  function kmh(km, ms){ return km && ms ? km * 3600000 / ms : 0; }
+  function ideal(r){ var s = r.sec || []; return s[0] && s[1] && s[2] ? s[0] + s[1] + s[2] : null; }
+  function rowsFor(t){ return ((t && t.board) || []).filter(function(r){ return (r.cls || "GT3") === LB.cls; }); }
+  function timed(rows){ return rows.filter(function(r){ return r.ms; }); }
+  function plural(n, w){ return n + " " + w + (n === 1 ? "" : "s"); }
+  function ghostHtml(word){ var w = esc(word), s = ""; for (var i = 0; i < 8; i++) s += "<span>" + w + "</span>"; return '<div class="gt">' + s + '</div>'; }
+  function fillGhosts(){ [].forEach.call(document.querySelectorAll(".ghost[data-word]"), function(g){ g.setAttribute("aria-hidden", "true"); g.innerHTML = ghostHtml(g.getAttribute("data-word")); }); }
+  function setGhost(id, word){ var g = $(id); if (g.getAttribute("data-w") !== word) { g.setAttribute("data-w", word); g.setAttribute("aria-hidden", "true"); g.innerHTML = ghostHtml(word); } }
+  function tipAttr(html){ return ' data-tip="' + esc(html) + '"'; }
+
+  // Car classes that have at least one time; default to the server's own class.
+  function lbClasses(){
+    var count = {};
+    (D.tracks || []).forEach(function(t){ (t.board || []).forEach(function(r){ if (r.ms) { var c = r.cls || "GT3"; count[c] = (count[c] || 0) + 1; } }); });
+    return Object.keys(count).sort(function(a, b){ return count[b] - count[a]; });
+  }
+  function pickClass(){
+    var cs = lbClasses(), g = (D.server || {}).carGroup;
+    if (LB.cls && cs.indexOf(LB.cls) >= 0) return;
+    LB.cls = cs.indexOf(g) >= 0 ? g : (cs[0] || (GROUP[g] && g !== "FreeForAll" ? g : "GT3"));
+  }
+  // The server's current track first, then the rest by when they were last driven.
+  function lbTrackList(){
+    var S = D.server || {};
+    var list = (D.tracks || []).slice().sort(function(a, b){ return (b.last || "") < (a.last || "") ? -1 : (b.last || "") > (a.last || "") ? 1 : 0; }).map(function(t){ return t.key; });
+    if (S.track) { list = list.filter(function(k){ return k !== S.track; }); list.unshift(S.track); }
+    return list;
+  }
+
+  function renderLb(){
+    syncMe();
+    var keys = lbTrackList();
+    if (!LB.track || keys.indexOf(LB.track) < 0) LB.track = keys[0] || null;
+    renderLbHero(); renderLbTrack(); renderLbChamp(); renderLbFeed(); renderLbSpeed(); renderLbH2H();
+  }
+  function renderLbTrack(){ renderLbRecord(); renderLbBoard(); }
+
+  function renderLbHero(){
+    var wk = Date.now() - 7 * 86400000;
+    var ev = (D.pbs || []).filter(function(e){ return (e.cls || "GT3") === LB.cls && tms(e.t) >= wk; });
+    // Driver and track counts are on Paddock's ledger, so these two tiles are about the fight instead:
+    // the longest-standing record, and the closest P1-P2 gap anywhere.
+    var oldest = null, closest = null;
+    (D.tracks || []).forEach(function(t){
+      var r = timed(rowsFor(t)); if (!r.length) return;
+      if (!oldest || tms(r[0].t) < tms(oldest.t)) oldest = { t: r[0].t, k: t.key };
+      if (r.length > 1 && (!closest || r[1].ms - r[0].ms < closest.d)) closest = { d: r[1].ms - r[0].ms, k: t.key };
+    });
+    var tiles = [[ev.length, "PBs this week", ""], [ev.filter(function(e){ return e.rec; }).length, "Records set this week", ""],
+      [oldest ? Math.floor((Date.now() - tms(oldest.t)) / 86400000) : "&ndash;", oldest ? "Days the oldest record has stood (" + esc(trackName(oldest.k)) + ")" : "Days the oldest record has stood", oldest ? oldest.k : ""],
+      [closest ? (closest.d / 1000).toFixed(3) + '<span class="u">s</span>' : "&ndash;", closest ? "between P1 and P2 at " + esc(trackName(closest.k)) + ", the closest fight" : "between P1 and P2 at the closest track", closest ? closest.k : ""]];
+    $("lb-stats").innerHTML = tiles.map(function(t){ return t[2] ? '<button class="cdt" data-track="' + esc(t[2]) + '"><b>' + t[0] + '</b><small>' + t[1] + '</small></button>' : '<div class="cdt"><b>' + t[0] + '</b><small>' + t[1] + '</small></div>'; }).join("");
+
+    var all = (D.drivers || []).map(function(d){ return d.name; }).sort();
+    var sel = $("me"), sig = all.join("|") + "#" + (ME || "");
+    if (sel.getAttribute("data-sig") !== sig) {
+      sel.innerHTML = '<option value="">Pick your name</option>' + all.map(function(n){ return '<option' + (n === ME ? " selected" : "") + '>' + esc(n) + '</option>'; }).join("");
+      sel.setAttribute("data-sig", sig);
+    }
+    $("mewrap").hidden = !all.length;
+    var cs = lbClasses();
+    $("clsp").innerHTML = cs.length > 1 ? cs.map(function(c){ return '<button class="pb2' + (c === LB.cls ? " on" : "") + '" data-cls="' + esc(c) + '">' + esc(GROUP[c] || c) + '</button>'; }).join("") : "";
+
+    var S = D.server || {};
+    $("tp").innerHTML = lbTrackList().map(function(k){
+      var r = timed(rowsFor(trackObj(k))), live = k === S.track && S.online;
+      return '<button class="tpb' + (k === LB.track ? " on" : "") + '" role="tab" aria-selected="' + (k === LB.track) + '" data-track="' + esc(k) + '"' + (live ? ' title="On the server now"' : "") + '><span class="tn">' + (live ? '<i class="livedot"></i>' : "") + esc(trackName(k)) + '</span><span class="ts">' + (r.length ? lap(r[0].ms) + " &middot; " + esc(r[0].who) : "no times yet") + '</span></button>';
+    }).join("") || '<span class="faint" style="padding:10px">No tracks yet.</span>';
+  }
+
+  // ---- red band: the track record, and how long it has stood ----
+  function renderLbRecord(){
+    var k = LB.track;
+    if (!k) { $("lb-rec-in").innerHTML = '<div class="lbempty"><b>No tracks yet</b>Once the server has run a session, its track shows up here.</div>'; return; }
+    var t = trackObj(k), rows = timed(rowsFor(t)), r = rows[0], name = trackName(k), km = trackKm(k);
+    var cls = GROUP[LB.cls] || LB.cls;
+    var tiles, idl = "", meta, time, by, foot;
+    if (r) {
+      var age = Math.max(0, Date.now() - tms(r.t)), d = Math.floor(age / 86400000), h = Math.floor(age % 86400000 / 3600000), m = Math.floor(age % 3600000 / 60000);
+      tiles = [[d, d === 1 ? "Day" : "Days"], [h, "Hours"], [m, "Minutes"]];
+      // Best S1/S2/S3 here, with who holds each (the board's sector columns hide on phones, so name them here).
+      var sh = [0, 1, 2].map(function(i){ var b = null; rows.forEach(function(x){ var v = x.sec && x.sec[i]; if (v && (!b || v < b.ms)) b = { ms: v, who: x.who }; }); return b; });
+      if (sh[0] && sh[1] && sh[2]) { var th = sh[0].ms + sh[1].ms + sh[2].ms; idl = 'Best sectors combined: <b>' + lap(th) + '</b>' + (r.ms > th ? '<br>' + ((r.ms - th) / 1000).toFixed(3) + ' s still on the table' : ""); }
+      if (sh[0] || sh[1] || sh[2]) idl += '<div class="secs3">' + sh.map(function(b, i){ return '<span><small>S' + (i + 1) + '</small><b>' + (b ? secs(b.ms) : "&ndash;") + '</b><em>' + (b ? esc(b.who) : "") + '</em></span>'; }).join("") + '</div>';
+      var hist = ((t && t.hist) || []).filter(function(x){ return (x.cls || "GT3") === LB.cls; }), prev = hist.length > 1 ? hist[hist.length - 2] : null;
+      var fresh = Date.now() - tms(r.t) < NEW_MS;
+      meta = '<span class="tagb">' + esc(cls) + '</span>' + (fresh ? '<span class="tagb new">New record</span>' : "") + '<span>' + dnum(r.t) + (r.ty ? " &middot; " + esc(SESS[r.ty] || r.ty) : "") + (r.wet ? " &middot; wet" : "") + '</span>';
+      time = lap(r.ms);
+      by = '<b>' + esc(r.who) + '</b> &middot; ' + esc(carName(r.model)) + (km ? ' &middot; ' + kmh(km, r.ms).toFixed(1) + ' km/h average' : "");
+      foot = '<a class="btn" href="#join">Beat it: join the server</a>' +
+        (prev ? '<span>' + (prev.who === r.who ? esc(r.who) + " lowered their own record by " : "Took it from " + esc(prev.who) + " by ") + ((prev.ms - r.ms) / 1000).toFixed(3) + ' s</span>' : '<span>The first record set here. Nobody has beaten it yet.</span>');
+    } else {
+      tiles = [["--", "Days"], ["--", "Hours"], ["--", "Minutes"]];
+      meta = '<span class="tagb">' + esc(cls) + '</span><span>Record vacant</span>';
+      time = "Vacant";
+      by = "No valid " + esc(cls) + " lap at " + esc(name) + " yet. The first one sets the record.";
+      foot = '<a class="btn" href="#join">Claim it: join the server</a>';
+    }
+    $("lb-rec-in").innerHTML = '<div class="rec-hero"><div class="age"><div class="lbl">' + (r ? "Unbeaten for" : "Up for grabs") + '</div><div class="cd">' +
+      tiles.map(function(x){ return '<div><b>' + (typeof x[0] === "number" && x[0] < 10 ? "0" + x[0] : x[0]) + '</b><small>' + x[1] + '</small></div>'; }).join("") + '</div>' + (idl ? '<div class="idl">' + idl + '</div>' : "") + '</div>' +
+      '<div class="rh"><div class="rh-meta">' + meta + '</div><div class="rh-track">' + esc(name) + '</div><div class="rh-time">' + time + '</div><div class="rh-by">' + by + '</div><div class="rh-foot">' + foot + '</div></div></div>';
+  }
+
+  // ---- black band: podium, awards, the full board, record history, best per car ----
+  var METRICS = {
+    lap: ["Lap time", function(r){ return r.ms; }],
+    s1: ["Sector 1", function(r){ return r.sec && r.sec[0]; }],
+    s2: ["Sector 2", function(r){ return r.sec && r.sec[1]; }],
+    s3: ["Sector 3", function(r){ return r.sec && r.sec[2]; }],
+    ideal: ["Ideal lap", ideal],
+    cons: ["Consistency", function(r){ return r.cons && r.cons.sd; }]
+  };
+
+  function renderLbBoard(){
+    var k = LB.track;
+    if (!k) { ["lb-target", "lb-podium", "lb-awards", "lb-mtabs", "lb-table", "lb-prog", "lb-cars"].forEach(function(id){ $(id).innerHTML = ""; }); return; }
+    var t = trackObj(k), all = rowsFor(t), rows = timed(all), name = trackName(k), km = trackKm(k);
+    setGhost("g-track", name);
+    var laps = all.reduce(function(a, r){ return a + (r.laps || 0); }, 0);
+    $("lb-board-sub").innerHTML = esc(name) + " &middot; " + esc(GROUP[LB.cls] || LB.cls) + (km ? " &middot; " + km.toFixed(3) + " km" : "") + (all.length ? " &middot; " + n0(laps) + " laps by " + plural(all.length, "driver") + (t && t.sessions ? " in " + plural(t.sessions, "session") : "") : "");
+
+    // your target
+    var tg = "";
+    if (ME) {
+      var mi = -1; rows.forEach(function(r, i){ if (r.who === ME) mi = i; });
+      var meRow = all.filter(function(r){ return r.who === ME; })[0];
+      if (mi > 0) {
+        var ah = rows[mi - 1], mine = rows[mi], idv = ideal(mine);
+        tg = "You're <b>P" + (mi + 1) + "</b> here. <b>" + ((mine.ms - ah.ms) / 1000).toFixed(3) + " s</b> to " + esc(ah.who) + " for P" + mi + (mi > 1 ? ", " + ((mine.ms - rows[0].ms) / 1000).toFixed(3) + " s to the record" : "") + "." +
+          (idv && idv < ah.ms ? " Your best sectors add up to <b>" + lap(idv) + "</b>, which would already beat " + esc(ah.who) + (/\.$/.test(ah.who) ? "" : ".") + " Put them in one lap." : "");
+      } else if (mi === 0) {
+        tg = rows.length > 1 ? "You hold the record here. " + esc(rows[1].who) + " is <b>" + ((rows[1].ms - rows[0].ms) / 1000).toFixed(3) + " s</b> behind. Keep an eye on the feed." : "You hold the record here, and nobody else has a time yet.";
+      } else if (meRow) {
+        tg = "You've driven here but haven't set a valid lap yet. One puts you on the board.";
+      } else {
+        tg = "You haven't set a time at " + esc(name) + " in " + esc(GROUP[LB.cls] || LB.cls) + " yet." + (rows.length ? " " + lap(rows[rows.length - 1].ms) + " gets you off the bottom of the board." : " The first valid lap takes the record.");
+      }
+      tg = '<div class="target narrow"><span class="k">Your target</span><span>' + tg + '</span></div>';
+    }
+    $("lb-target").innerHTML = tg;
+
+    // podium
+    var lead = rows[0] ? rows[0].ms : 0;
+    $("lb-podium").innerHTML = [0, 1, 2].map(function(i){
+      var r = rows[i], p = i + 1;
+      if (!r) return '<div class="pc p' + p + ' vac"><div class="pcard"><div class="pin"><span class="num">' + p + '</span><div class="nm"><small>Up for grabs</small><b>Vacant</b></div></div></div><div class="under"><div class="g">A valid lap here takes P' + p + '.</div></div></div>';
+      var fresh = Date.now() - tms(r.t) < NEW_MS;
+      return '<div class="pc p' + p + (isMe(r.who) ? " me" : "") + '"><div class="pcard"><div class="pin"><span class="slash" style="background:' + carColor(r.model) + '"></span><span class="wedge"></span><span class="num">' + p + '</span><span class="l406">406</span>' +
+        '<div class="nm"><small>' + esc(r.short) + ' &middot; ' + esc(carName(r.model)) + '</small><b>' + esc(r.who) + '</b></div></div></div>' +
+        '<div class="under"><div class="t">' + lap(r.ms) + (fresh ? '<span class="nb">NEW</span>' : "") + '</div><div class="g">' + (p === 1 ? "Track record" : gapS(r.ms - lead) + " s to P1") + (km ? " &middot; " + kmh(km, r.ms).toFixed(1) + " km/h" : "") + " &middot; " + ago(tms(r.t)) + '</div></div></div>';
+    }).join("");
+
+    // awards
+    var aw = [];
+    if (rows.length >= 2) {
+      var bi = 1; for (var i = 2; i < rows.length; i++) if (rows[i].ms - rows[i - 1].ms < rows[bi].ms - rows[bi - 1].ms) bi = i;
+      aw.push(["Closest battle", esc(rows[bi - 1].who) + " v " + esc(rows[bi].who), "P" + bi + " and P" + (bi + 1) + " split by " + ((rows[bi].ms - rows[bi - 1].ms) / 1000).toFixed(3) + " s"]);
+    } else aw.push(["Closest battle", "&ndash;", "Needs two drivers with a time"]);
+    // Ties share an award (same rule as Paddock's Honours), so the two tabs never crown different people for one fact.
+    function best(list, val, low){ if (!list.length) return null; var v = list.map(val), b = low ? Math.min.apply(null, v) : Math.max.apply(null, v), w = list.filter(function(r, i){ return v[i] === b; }); return { r: w[0], names: w.map(function(r){ return esc(r.who); }).join(" &amp; "), n: w.length }; }
+    var imp = best(rows.filter(function(r){ return r.first && r.first > r.ms; }), function(r){ return r.first - r.ms; });
+    aw.push(imp ? ["Most improved", imp.names, "&minus;" + ((imp.r.first - imp.r.ms) / 1000).toFixed(3) + " s since " + (imp.n > 1 ? "each one's" : "their") + " first time here"] : ["Most improved", "&ndash;", "Nobody has bettered their first time yet"]);
+    var cons = best(all.filter(function(r){ return r.cons; }), function(r){ return r.cons.sd; }, true);
+    aw.push(cons ? ["Metronome", cons.names, "&plusmn;" + (cons.r.cons.sd / 1000).toFixed(3) + " s" + (cons.n > 1 ? "" : " over " + cons.r.cons.n + " steady laps")] : ["Metronome", "&ndash;", "Needs a run of 5+ steady laps"]);
+    var iron = best(all, function(r){ return r.laps || 0; });
+    aw.push(iron ? ["Most laps here", iron.names, plural(iron.r.laps, "lap") + (iron.n > 1 ? " each" : ", " + iron.r.valid + " of them valid")] : ["Most laps here", "&ndash;", "Nobody has driven here yet"]);
+    $("lb-awards").innerHTML = aw.map(function(a){ return '<div class="aw"><div class="k">' + a[0] + '</div><div class="w">' + a[1] + '</div><div class="d">' + a[2] + '</div></div>'; }).join("");
+
+    renderLbTable(all, km);
+    renderLbProg(t);
+    var cars = ((t && t.cars) || []).filter(function(c){ return (c.cls || "GT3") === LB.cls; });
+    // While everyone sticks to one car (and no car is shared), this list is just the board again: say so instead.
+    var same = cars.length === rows.length && cars.every(function(c){ return rows.some(function(r){ return r.who === c.who && r.ms === c.ms; }); });
+    $("lb-cars").innerHTML = cars.length && same ? '<div class="faint" style="font-size:14px">Everyone here has stuck to one car and nobody shares a model, so this would just repeat the board. It fills in once two people race the same car or someone switches.</div>' : cars.length ? cars.slice(0, 10).map(function(c, i){
+      return '<div class="carrow"><span class="sw" style="background:' + carColor(c.model) + '"></span><div style="min-width:0"><div class="cn">' + esc(carName(c.model)) + '</div><div class="cw">' + esc(c.who) + ' &middot; ' + dshort(c.t) + '</div></div><div><div class="ct' + (i === 0 ? " purple" : "") + '">' + lap(c.ms) + '</div><div class="cg">' + (i ? gapS(c.ms - cars[0].ms) : "fastest car") + '</div></div></div>';
+    }).join("") : '<div class="faint" style="font-size:14px">No times yet.</div>';
+  }
+
+  function renderLbTable(all, km){
+    $("lb-mtabs").innerHTML = '<span class="lbl">Rank by</span>' + Object.keys(METRICS).map(function(m){ return '<button class="pb2' + (m === LB.metric ? " on" : "") + '" data-metric="' + m + '">' + METRICS[m][0] + '</button>'; }).join("");
+    if (!all.length) { $("lb-table").innerHTML = '<div class="lbempty"><b>Empty board</b>Nobody has driven this track in ' + esc(GROUP[LB.cls] || LB.cls) + ' yet. Be the first name on it.</div>'; return; }
+    var val = METRICS[LB.metric][1];
+    var sorted = all.slice().sort(function(a, b){ var va = val(a), vb = val(b); if (va && vb) return va - vb; if (va) return -1; if (vb) return 1; return (b.laps || 0) - (a.laps || 0); });
+    var withV = sorted.filter(function(r){ return val(r); });
+    var leadV = withV.length ? val(withV[0]) : 0, maxGap = withV.length ? val(withV[withV.length - 1]) - leadV : 0;
+    var best = { ms: Math.min.apply(null, all.map(function(r){ return r.ms || Infinity; })), ideal: Math.min.apply(null, all.map(function(r){ return ideal(r) || Infinity; })) };
+    var sb = [0, 1, 2].map(function(i){ return Math.min.apply(null, all.map(function(r){ return (r.sec && r.sec[i]) || Infinity; })); });
+    var minCons = Math.min.apply(null, all.map(function(r){ return r.cons ? r.cons.sd : Infinity; }));
+    var M = LB.metric;
+    function hl(m){ return m === M ? " hl" : ""; }
+    var h = '<table class="tt"><thead><tr><th>Pos</th><th>Driver</th><th class="r' + hl("lap") + '">Best lap</th><th class="r">Gap</th>' +
+      '<th class="r hide-sm' + hl("s1") + '">S1</th><th class="r hide-sm' + hl("s2") + '">S2</th><th class="r hide-sm' + hl("s3") + '">S3</th><th class="r hide-sm' + hl("ideal") + '">Ideal</th><th class="r hide-sm' + hl("cons") + '">Consistency</th>' +
+      '<th class="r">km/h</th><th class="r hide-sm">Laps</th><th>Set</th></tr></thead><tbody>';
+    var p = 0, prevV = null;
+    sorted.forEach(function(r){
+      var v = val(r), has = !!v;
+      if (has) p++;
+      var gap = "";
+      if (has) {
+        if (p === 1) gap = '<span class="faint" style="font-size:12px;letter-spacing:.1em">' + (M === "cons" ? "STEADIEST" : "LEADER") + '</span>';
+        else {
+          var gv = v - leadV, w = maxGap ? Math.max(3, 100 * gv / maxGap) : 0;
+          gap = '<span class="gapc"' + tipAttr("<b>" + esc(r.who) + "</b><br>" + (M === "cons" ? "&plusmn;" + (gv / 1000).toFixed(3) + " s more spread than P1" : gapS(gv) + " s to P1<br>" + gapS(v - prevV) + " s to P" + (p - 1))) + '><span class="mono">' + gapS(gv) + '</span><span class="gb"><i style="width:' + w.toFixed(1) + '%"></i></span></span>';
+        }
+        prevV = v;
+      } else gap = '<span class="faint">no time</span>';
+      var s = r.sec || [], idv = ideal(r), fresh = r.t && Date.now() - tms(r.t) < NEW_MS;
+      var setc = r.t ? ago(tms(r.t)) + (r.ty ? '<span class="tyb" title="' + esc(SESS[r.ty] || r.ty) + '">' + esc(r.ty) + '</span>' : "") + (r.wet ? '<span class="wetb">WET</span>' : "") + (fresh ? '<span class="nb">NEW</span>' : "") : '<span class="faint">&ndash;</span>';
+      h += '<tr' + (isMe(r.who) ? ' class="me"' : "") + '><td>' + (has ? pos(p) : '<span class="pos">&ndash;</span>') + '</td><td><div class="drv drv2"><span class="stripe" style="background:' + carColor(r.model) + '"></span><span style="min-width:0"><span class="nm">' + esc(r.who) + '</span> <span class="code">' + esc(r.short) + '</span><span class="carl">' + esc(carName(r.model)) + '</span></span></div></td>' +
+        '<td class="r mono' + hl("lap") + (r.ms && r.ms === best.ms ? " sb" : "") + '">' + lap(r.ms) + '</td><td class="r">' + gap + '</td>' +
+        [0, 1, 2].map(function(i){ return '<td class="r mono hide-sm' + hl("s" + (i + 1)) + (s[i] && s[i] === sb[i] ? " sb" : "") + '">' + secs(s[i]) + '</td>'; }).join("") +
+        '<td class="r mono hide-sm' + hl("ideal") + (idv && idv === best.ideal ? " sb" : "") + '">' + lap(idv) + '</td>' +
+        '<td class="r mono hide-sm' + hl("cons") + (r.cons && r.cons.sd === minCons ? " sb" : "") + '"' + (r.cons ? tipAttr("Steadiest run: " + r.cons.n + " steady laps, " + dshort(r.cons.t)) : "") + '>' + (r.cons ? "&plusmn;" + (r.cons.sd / 1000).toFixed(3) : "&ndash;") + '</td>' +
+        '<td class="r mono">' + (r.ms && km ? kmh(km, r.ms).toFixed(1) : "&ndash;") + '</td><td class="r mono hide-sm" title="' + (r.valid || 0) + ' valid">' + n0(r.laps) + '</td><td class="dim" style="font-size:13px">' + setc + '</td></tr>';
+    });
+    $("lb-table").innerHTML = h + '</tbody></table>';
+  }
+
+  // Step chart of the class record falling over time (lower = faster).
+  function renderLbProg(t){
+    var hist = ((t && t.hist) || []).filter(function(x){ return (x.cls || "GT3") === LB.cls; });
+    if (!hist.length) { $("lb-prog-s").textContent = "How the record has fallen over time."; $("lb-prog").innerHTML = '<div class="faint" style="font-size:14px">No record yet.</div>'; return; }
+    var holders = {}; hist.forEach(function(x){ holders[x.who] = 1; });
+    $("lb-prog-s").textContent = hist.length === 1 ? "One record so far. Nobody has beaten it." : "Broken " + plural(hist.length - 1, "time") + " since the first record, by " + plural(Object.keys(holders).length, "driver") + ".";
+    if (hist.length === 1) { $("lb-prog").innerHTML = '<div style="font-size:15px;padding:10px 0"><span class="mono purple" style="font-size:22px;font-weight:700">' + lap(hist[0].ms) + '</span><br><span class="dim">' + esc(hist[0].who) + ', ' + dshort(hist[0].t) + '</span></div>'; return; }
+    var W = 640, H = 250, L = 64, R = 18, T = 22, B = 30;
+    var pts = hist.map(function(x){ return { t: tms(x.t), ms: x.ms, who: x.who, model: x.model }; });
+    var t0 = pts[0].t, t1 = Math.max(Date.now(), pts[pts.length - 1].t + 3600000);
+    var lo = Math.min.apply(null, pts.map(function(p){ return p.ms; })), hi = Math.max.apply(null, pts.map(function(p){ return p.ms; }));
+    var span = Math.max(hi - lo, 300), y0 = lo - span * 0.2, y1 = hi + span * 0.25;
+    function x(v){ return L + (W - L - R) * (v - t0) / (t1 - t0); }
+    function y(v){ return T + (H - T - B) * (y1 - v) / (y1 - y0); }
+    var steps = [20, 50, 100, 200, 250, 500, 1000, 2000, 5000, 10000], raw = (y1 - y0) / 5, step = steps[steps.length - 1];
+    for (var i = 0; i < steps.length; i++) if (steps[i] >= raw) { step = steps[i]; break; }
+    var dec = step >= 1000 ? 0 : step >= 100 ? 1 : 2;
+    function tick(v){ var m = Math.floor(v / 60000), s = (v % 60000) / 1000, ss = s.toFixed(dec); if (s < 10) ss = "0" + ss; return (m ? m + ":" + ss : s.toFixed(dec)); }
+    var g = "";
+    for (var v = Math.ceil(y0 / step) * step; v <= y1; v += step) g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + y(v).toFixed(1) + '" y2="' + y(v).toFixed(1) + '" stroke="#232831" stroke-width="1"/><text x="' + (L - 8) + '" y="' + (y(v) + 4).toFixed(1) + '" fill="#8b939f" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">' + tick(v) + '</text>';
+    g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#2e3540" stroke-width="1"/>';
+    g += '<text x="' + L + '" y="' + (H - 9) + '" fill="#8b939f" font-size="11" font-family="Titillium Web, sans-serif">' + esc(dshort(hist[0].t)) + '</text><text x="' + (W - R) + '" y="' + (H - 9) + '" fill="#8b939f" font-size="11" text-anchor="end" font-family="Titillium Web, sans-serif">today</text>';
+    var d = "M" + x(pts[0].t).toFixed(1) + "," + y(pts[0].ms).toFixed(1);
+    for (i = 1; i < pts.length; i++) d += " H" + x(pts[i].t).toFixed(1) + " V" + y(pts[i].ms).toFixed(1);
+    d += " H" + x(t1).toFixed(1);
+    var marks = "", labels = "", cand = [];
+    pts.forEach(function(p, i){
+      var cx = x(p.t), cy = y(p.ms), prev = i ? pts[i - 1] : null;
+      var tip = "<b>" + lap(p.ms) + "</b> &middot; " + esc(p.who) + "<br>" + esc(carName(p.model)) + ", " + esc(dshort(hist[i].t)) + (prev ? "<br>&minus;" + ((prev.ms - p.ms) / 1000).toFixed(3) + " s" + (prev.who !== p.who ? ", taken from " + esc(prev.who) : ", own record lowered") : "<br>first record");
+      marks += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="5" fill="#b25cff" stroke="#14171c" stroke-width="2"/><circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="13" fill="transparent"' + tipAttr(tip) + ' style="cursor:default"/>';
+      if (!prev || prev.who !== p.who) cand.push({ x: cx, y: cy, who: p.who });
+    });
+    // Label each change of holder, newest first; skip any label that would overlap one already placed
+    // (records broken minutes apart sit on top of each other). The tooltip still names every holder.
+    var placed = [];
+    cand.reverse().forEach(function(c){
+      var right = c.x > W - 140, w = 7 * c.who.length, x0 = right ? c.x - 9 - w : c.x + 9, y0 = c.y - 22;
+      if (placed.some(function(b){ return x0 < b.x1 && x0 + w > b.x0 && y0 < b.y1 && y0 + 16 > b.y0; })) return;
+      placed.push({ x0: x0, x1: x0 + w, y0: y0, y1: y0 + 16 });
+      labels += '<text x="' + (right ? c.x - 9 : c.x + 9).toFixed(1) + '" y="' + (c.y - 10).toFixed(1) + '" fill="#c4cad3" font-size="12" font-weight="700" text-anchor="' + (right ? "end" : "start") + '" font-family="Titillium Web, sans-serif">' + esc(c.who) + '</text>';
+    });
+    $("lb-prog").innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Track record over time, from ' + esc(lapTxt(pts[0].ms)) + ' to ' + esc(lapTxt(pts[pts.length - 1].ms)) + '">' + g +
+      '<path d="' + d + '" fill="none" stroke="#b25cff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + labels + marks + '</svg>';
+  }
+
+  // ---- white band: hot-lap championship across every track ----
+  function champTable(){
+    var fav = {}; (D.drivers || []).forEach(function(d){ fav[d.name] = d.favCar; });
+    var order = lbTrackList(), tks = order.map(trackObj).filter(function(t){ return t && timed(rowsFor(t)).length; });
+    var tab = {};
+    tks.forEach(function(t){
+      var rows = timed(rowsFor(t)), contested = rows.length >= 2, best = rows[0].ms;
+      var sb = [0, 1, 2].map(function(i){ return Math.min.apply(null, rows.map(function(r){ return (r.sec && r.sec[i]) || Infinity; })); });
+      rows.forEach(function(r, i){
+        var e = tab[r.who] || (tab[r.who] = { name: r.who, short: r.short, model: fav[r.who] != null ? fav[r.who] : r.model, pts: 0, recs: 0, crowns: 0, tracks: 0, pace: [], strip: {} });
+        e.tracks++; e.strip[t.key] = i + 1;
+        if (contested) { e.pts += POINTS[i] || 0; e.pace.push(r.ms / best); }
+        if (i === 0) e.recs++;
+        [0, 1, 2].forEach(function(s){ if (r.sec && r.sec[s] && r.sec[s] === sb[s]) e.crowns++; });
+      });
+    });
+    var list = Object.keys(tab).map(function(k){ var e = tab[k]; e.pc = e.pace.length ? 100 * e.pace.reduce(function(a, b){ return a + b; }, 0) / e.pace.length : null; return e; });
+    list.sort(function(a, b){ return b.pts - a.pts || b.recs - a.recs || (a.pc || 999) - (b.pc || 999) || b.tracks - a.tracks; });
+    return { list: list, tracks: tks };
+  }
+
+  function renderLbChamp(){
+    var c = champTable(), list = c.list, tks = c.tracks;
+    if (!list.length) { $("lb-champ-t").innerHTML = '<div class="lbempty"><b>No times yet</b>The standings start with the first valid lap.</div>'; $("lb-champ-n").textContent = ""; return; }
+    function ab(n){ return String(n).replace(/[^A-Za-zÀ-ÿ]/g, "").slice(0, 3).toUpperCase(); }
+    var h = '<table class="tt"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="c">Records</th><th class="c hide-sm">Sector crowns</th><th class="r hide-sm">Pace</th><th class="c hide-sm">Tracks</th>' +
+      '<th><span class="striph">' + tks.map(function(t){ return '<span title="' + esc(t.name) + '">' + esc(ab(t.name)) + '</span>'; }).join("") + '</span></th></tr></thead><tbody>';
+    list.forEach(function(e, i){
+      h += '<tr' + (isMe(e.name) ? ' class="me"' : "") + '><td>' + pos(i + 1) + '</td><td>' + driverCell(e.name, e.short, e.model) + '</td><td class="r pts">' + e.pts + '</td><td class="c mono">' + (e.recs ? '<b>' + e.recs + '</b>' : 0) + '</td><td class="c mono hide-sm">' + e.crowns + '</td>' +
+        '<td class="r mono hide-sm">' + (e.pc != null ? e.pc.toFixed(2) + "%" : "&ndash;") + '</td><td class="c mono hide-sm">' + e.tracks + '</td><td><span class="strip">' +
+        tks.map(function(t){ var p = e.strip[t.key]; return p ? '<span class="' + (p <= 3 ? "s" + p : "") + '" title="' + esc(t.name + ": P" + p) + '">' + p + '</span>' : '<span class="sx" title="' + esc(t.name + ": no time") + '">&middot;</span>'; }).join("") + '</span></td></tr>';
+    });
+    $("lb-champ-t").innerHTML = h + '</tbody></table>';
+    var contested = tks.filter(function(t){ return timed(rowsFor(t)).length >= 2; }).length;
+    $("lb-champ-n").textContent = contested + " of " + plural(tks.length, "track") + " scoring so far. The boxes are each driver's place on each track's board (hover for the track). Sector crowns: sectors where they hold the best time on that track.";
+  }
+
+  // ---- black band: the PB feed ----
+  function renderLbFeed(){
+    var ev = (D.pbs || []).filter(function(e){ return (e.cls || "GT3") === LB.cls; }).slice(-16).reverse();
+    if (!ev.length) { $("lb-feed-l").innerHTML = '<div class="lbempty" style="grid-column:1/-1"><b>Quiet on track</b>New personal bests and records land here as soon as a session ends.</div>'; return; }
+    $("lb-feed-l").innerHTML = ev.map(function(e){
+      var tn = esc(trackName(e.track)), kind = e.rec ? "rec" : e.prev ? "pb" : "new", txt;
+      if (e.rec) txt = e.beat ? "<b>" + esc(e.who) + "</b> took the " + tn + " record from <b>" + esc(e.beat) + "</b>" : e.prev ? "<b>" + esc(e.who) + "</b> lowered their own " + tn + " record" : "<b>" + esc(e.who) + "</b> set the first " + tn + " record";
+      else if (e.prev) txt = "<b>" + esc(e.who) + "</b> improved at " + tn + (e.was && e.pos < e.was ? ", P" + e.was + " &rarr; <b>P" + e.pos + "</b>" : ", P" + e.pos);
+      else txt = "<b>" + esc(e.who) + "</b> set a first time at " + tn + ", P" + e.pos;
+      var icon = kind === "rec" ? "&#9201;" : kind === "pb" ? "&#9650;" : "+";
+      return '<a class="fi ' + kind + '" href="#lb/' + esc(e.track) + '"><span class="ic">' + icon + '</span><span class="tx">' + txt + '<span class="car">' + esc(carName(e.model)) + '</span></span>' +
+        '<span class="tm">' + lap(e.ms) + (e.prev ? ' <span class="dl">&minus;' + ((e.prev - e.ms) / 1000).toFixed(3) + '</span>' : "") + '<small>' + ago(tms(e.t)) + '</small></span></a>';
+    }).join("");
+  }
+
+  // ---- red band: speed trap (average lap speed; ACC's server doesn't log top speed) ----
+  function renderLbSpeed(){
+    var all = [];
+    (D.tracks || []).forEach(function(t){ if (!t.km) return; timed(rowsFor(t)).forEach(function(r){ all.push({ who: r.who, model: r.model, track: t.key, ms: r.ms, v: kmh(t.km, r.ms) }); }); });
+    all.sort(function(a, b){ return b.v - a.v; });
+    var note = '<p class="spnote">ACC\'s dedicated server doesn\'t record speed-trap or top-speed numbers, only lap and sector times. So this is the honest version: average speed over a whole lap (track length &divide; lap time).</p>';
+    if (!all.length) { $("lb-speed-in").innerHTML = '<div class="lbempty"><b>No laps yet</b>The fastest average lap on the server goes here.</div>' + note; return; }
+    var top = all.slice(0, 3).map(function(s, i){
+      return '<a class="sp" href="#lb/' + esc(s.track) + '" style="text-decoration:none;color:inherit"><span class="rk">' + (i + 1) + '</span><div><span class="v">' + s.v.toFixed(1) + '</span><span class="u">KM/H</span></div><div class="who">' + esc(s.who) + '</div><div class="wh">' + esc(trackName(s.track)) + ' &middot; ' + lap(s.ms) + '</div><div class="wh">' + esc(carName(s.model)) + '</div></a>';
+    }).join("");
+    var rest = all.slice(3, 10).map(function(s, i){
+      return '<div class="spr"><span class="k">' + (i + 4) + '</span><span class="v">' + s.v.toFixed(1) + '<small>KM/H</small></span><span class="x"><b>' + esc(s.who) + '</b></span><span class="x hide-sm">' + esc(trackName(s.track)) + '</span><span class="m">' + lap(s.ms) + '</span></div>';
+    }).join("");
+    $("lb-speed-in").innerHTML = '<div class="speed3">' + top + '</div>' + (rest ? '<div class="splist">' + rest + '</div>' : "") + note;
+  }
+
+  // ---- black band: head to head ----
+  function renderLbH2H(){
+    var champ = champTable().list, names = champ.map(function(e){ return e.name; });
+    var out = $("h2h-out");
+    $("h2h-pick").hidden = names.length < 2;
+    if (names.length < 2) { out.innerHTML = '<div class="lbempty"><b>Needs two drivers</b>Head to head opens up once two people have set times.</div>'; return; }
+    if (names.indexOf(LB.a) < 0) LB.a = names.indexOf(ME) >= 0 ? ME : names[0];
+    if (names.indexOf(LB.b) < 0 || LB.b === LB.a) { var ai = names.indexOf(LB.a); LB.b = names[ai > 0 ? ai - 1 : 1]; }
+    var opts = function(sel){ return names.map(function(n){ return '<option' + (n === sel ? " selected" : "") + '>' + esc(n) + '</option>'; }).join(""); };
+    var sig = names.join("|") + "#" + LB.a + "#" + LB.b;
+    if ($("h2a").getAttribute("data-sig") !== sig) { $("h2a").innerHTML = opts(LB.a); $("h2b").innerHTML = opts(LB.b); $("h2a").setAttribute("data-sig", sig); }
+    var A = LB.a, B = LB.b, rows = [], wa = 0, wb = 0, sa = 0, sbn = 0, gaps = [];
+    lbTrackList().forEach(function(k){
+      var t = trackObj(k), r = timed(rowsFor(t)), ra = r.filter(function(x){ return x.who === A; })[0], rb = r.filter(function(x){ return x.who === B; })[0];
+      if (!ra || !rb) return;
+      var dlt = ra.ms - rb.ms; if (dlt < 0) wa++; else if (dlt > 0) wb++;
+      var secs3 = [0, 1, 2].map(function(i){ var x = ra.sec && ra.sec[i], y = rb.sec && rb.sec[i]; if (!x || !y || x === y) return ""; if (x < y) { sa++; return "a"; } sbn++; return "b"; });
+      gaps.push(Math.abs(dlt));
+      rows.push({ k: k, name: trackName(k), a: ra.ms, b: rb.ms, d: dlt, s: secs3 });
+    });
+    var avg = gaps.length ? gaps.reduce(function(x, y){ return x + y; }, 0) / gaps.length : 0;
+    var head = '<div class="score"><div class="nm a">' + esc(A) + '</div><div class="n">' + wa + '<span>&ndash;</span>' + wb + '</div><div class="nm b">' + esc(B) + '</div></div>' +
+      '<div class="score-sub">' + (rows.length ? "Tracks won, out of " + plural(rows.length, "shared track") + " &middot; sectors " + sa + "&ndash;" + sbn + " &middot; average gap " + (avg / 1000).toFixed(3) + " s" : "These two haven't set times at the same track yet.") + '</div>';
+    if (!rows.length) { out.innerHTML = head; return; }
+    var cap = Math.max.apply(null, rows.map(function(r){ return Math.abs(r.d); })) || 1;
+    var body = '<div class="h2leg"><span><i style="background:var(--hA)"></i>' + esc(A) + ' faster</span><span><i style="background:var(--hB)"></i>' + esc(B) + ' faster</span></div>' +
+      '<div class="h2r h"><span>Track</span><span style="text-align:right">' + esc(A) + '</span><span style="text-align:center">Gap</span><span>' + esc(B) + '</span><span class="sx">Sectors</span></div>';
+    rows.forEach(function(r){
+      // Longest bar fills 36% of the row (of 50% per side) so its label still fits outside it.
+      var w = Math.max(1.5, 36 * Math.abs(r.d) / cap), side = r.d < 0 ? "a" : r.d > 0 ? "b" : "";
+      var lbl = r.d ? ((Math.abs(r.d)) / 1000).toFixed(3) : "dead heat";
+      var tip = "<b>" + esc(r.name) + "</b><br>" + esc(A) + " " + lap(r.a) + "<br>" + esc(B) + " " + lap(r.b) + (r.d ? "<br>" + esc(r.d < 0 ? A : B) + " faster by " + (Math.abs(r.d) / 1000).toFixed(3) + " s" : "");
+      var em = side === "a" ? '<em style="right:calc(50% + ' + w.toFixed(1) + '% + 6px)">' + lbl + '</em>' : side === "b" ? '<em style="left:calc(50% + ' + w.toFixed(1) + '% + 6px)">' + lbl + '</em>' : '<em style="left:calc(50% + 6px)">' + lbl + '</em>';
+      body += '<div class="h2r"><span class="tk"><a href="#lb/' + esc(r.k) + '">' + esc(r.name) + '</a></span><span class="ta ' + (r.d < 0 ? "w" : "l") + '">' + lap(r.a) + '</span>' +
+        '<span class="bar"' + tipAttr(tip) + '>' + (side ? '<i class="' + side + '" style="width:' + w.toFixed(1) + '%"></i>' : "") + em + '</span>' +
+        '<span class="tb ' + (r.d > 0 ? "w" : "l") + '">' + lap(r.b) + '</span><span class="secd sx">' + r.s.map(function(s, i){ return '<span class="' + s + '" title="S' + (i + 1) + ": " + (s === "a" ? esc(A) : s === "b" ? esc(B) : "tie or no time") + '">' + (i + 1) + '</span>'; }).join("") + '</span></div>';
+    });
+    out.innerHTML = head + '<div class="narrow" style="margin-top:22px">' + body + '</div>';
+  }
+
+  // ---- interactions ----
+  document.addEventListener("click", function(ev){
+    var b = ev.target.closest("[data-track],[data-metric],[data-cls],[data-scroll]");
+    if (!b || !D) return;
+    if (b.hasAttribute("data-track")) {
+      LB.track = b.getAttribute("data-track");
+      if (history.replaceState) history.replaceState(null, "", "#lb/" + LB.track);
+      renderLbHero(); renderLbTrack();
+      // A hero tile picks a track from further up the page: bring its pill and record into view.
+      if (b.classList.contains("cdt")) { centerPill(); $("lb-rec").scrollIntoView({ behavior: "smooth" }); }
+    } else if (b.hasAttribute("data-metric")) {
+      LB.metric = b.getAttribute("data-metric");
+      var t = trackObj(LB.track); renderLbTable(rowsFor(t), trackKm(LB.track));
+    } else if (b.hasAttribute("data-cls")) {
+      LB.cls = b.getAttribute("data-cls"); renderHotStrip(); renderLb();
+    } else if (b.hasAttribute("data-scroll")) {
+      $("tp").scrollBy({ left: 320 * +b.getAttribute("data-scroll"), behavior: "smooth" });
+    }
+  });
+  $("me").addEventListener("change", function(){
+    ME = ME_RAW = this.value || null;
+    try { if (ME) localStorage.setItem(ME_KEY, ME); else localStorage.removeItem(ME_KEY); } catch (e) {}
+    LB.a = ME || LB.a; LB.b = null;
+    if (D) renderLb();
+  });
+  $("h2a").addEventListener("change", function(){ LB.a = this.value; if (LB.b === LB.a) LB.b = null; renderLbH2H(); });
+  $("h2b").addEventListener("change", function(){ LB.b = this.value; if (LB.b === LB.a) LB.a = null; renderLbH2H(); });
+
+  // One tooltip for every chart mark with data-tip.
+  var tip = $("tip");
+  document.addEventListener("mouseover", function(ev){ var el = ev.target.closest && ev.target.closest("[data-tip]"); if (el) { tip.innerHTML = el.getAttribute("data-tip"); tip.classList.add("on"); } else tip.classList.remove("on"); });
+  document.addEventListener("mousemove", function(ev){ if (!tip.classList.contains("on")) return; var x = ev.clientX + 14, y = ev.clientY + 14, r = tip.getBoundingClientRect(); if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14; tip.style.left = x + "px"; tip.style.top = y + "px"; });
+  document.addEventListener("scroll", function(){ tip.classList.remove("on"); }, { passive: true });
+
+  // ---- views: #lb, #lb/<track> = leaderboards; anything else = paddock ----
+  function route(){
+    var h = location.hash || "", lb = /^#lb(\/|$)/.test(h), m = h.match(/^#lb\/([A-Za-z0-9_]+)/), was = VIEW;
+    if (m) LB.track = m[1];
+    VIEW = lb ? "lb" : "paddock";
+    $("v-lb").hidden = !lb; $("v-paddock").hidden = lb;
+    [].forEach.call(document.querySelectorAll(".tb-links a"), function(a){ a.classList.toggle("on", a.getAttribute("data-v") === VIEW); });
+    document.title = lb ? "Leaderboards · 406 ACC" : "406 ACC Paddock";
+    if (lb) {
+      if (D) renderLb();
+      if (was !== "lb") window.scrollTo(0, 0); else if (m) $("lb-rec").scrollIntoView({ behavior: "smooth" });
+      centerPill();
+    } else {
+      var el = h.length > 1 ? document.getElementById(h.slice(1)) : null;
+      if (el && el.id !== "paddock") el.scrollIntoView(); else if (was === "lb" || el) window.scrollTo(0, 0);
+    }
+  }
+  function centerPill(){ var on = document.querySelector(".tpb.on"), tp = $("tp"); if (on) tp.scrollLeft = on.offsetLeft - tp.offsetLeft - tp.clientWidth / 2 + on.clientWidth / 2; }
+  window.addEventListener("hashchange", route);
+  fillGhosts();
+  route();
+
   function refresh(){
     fetch(SRC + "?t=" + Date.now(), { cache: "no-store" })
       .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function(j){ D = j; render(); })
-      .catch(function(){ if (!D) { $("pill").className = "pill warn"; $("pill").querySelector("span").textContent = "No data yet"; $("upd").textContent = "the collector hasn't published yet"; } });
+      .then(function(j){
+        var first = !D; D = j; render();
+        // Re-centre the selected track once the web fonts have loaded and widened the pills.
+        if (first && VIEW === "lb") { centerPill(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(centerPill); }
+      })
+      .catch(function(){ if (!D) setStatus("warn", "No data yet", "No data", "the collector hasn't published yet", ""); });
   }
   refresh(); setInterval(refresh, REFRESH);
-  setInterval(function(){ if (D) renderLive(); }, 30000);
+  setInterval(function(){ if (D) { renderLive(); if (VIEW === "lb") renderLbRecord(); } }, 30000);
 })();
 </script>
 </body>

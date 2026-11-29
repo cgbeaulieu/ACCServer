@@ -77,6 +77,15 @@ $TrackInfo = @{
 }
 function Track-Name([string]$k) { if ($TrackInfo.ContainsKey($k)) { $TrackInfo[$k][0] } else { $k } }
 function Track-Km([string]$k)   { if ($TrackInfo.ContainsKey($k)) { [double]$TrackInfo[$k][1] } else { 0.0 } }
+# Car model -> ACC car group (same names as settings.json carGroup), so the leaderboards
+# never rank a GT4 lap against a GT3 one. Model numbers from ServerAdminHandbook.pdf IX.3.
+function Car-Class([int]$m) {
+  if ($m -ge 50 -and $m -le 61) { return "GT4" }
+  if ($m -ge 80 -and $m -le 86) { return "GT2" }
+  if ($m -eq 27) { return "TCX" }
+  if (@(9, 18, 26, 28, 29) -contains $m) { return "GTC" }
+  return "GT3"
+}
 
 function Iso([datetime]$d) { $d.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ") }
 function UnixMs([datetime]$d) { [DateTimeOffset]::new($d.ToUniversalTime()).ToUnixTimeMilliseconds() }
@@ -141,17 +150,25 @@ function Read-Result([string]$path) {
     })
   }
   $agg = [ordered]@{}
+  $validLaps = @{}
   foreach ($l in @(Get $d "laps")) {
     if (-not $l) { continue }
     $cid = [int](Get $l "carId"); $di = [int](Get $l "driverIndex"); $k = "$cid|$di"
-    if (-not $agg.Contains($k)) { $agg[$k] = [ordered]@{ car = $cid; di = $di; laps = 0; valid = 0; ms = [int64]0; best = $null; bs = @($null, $null, $null); sec = @($null, $null, $null) } }
+    if (-not $agg.Contains($k)) { $agg[$k] = [ordered]@{ car = $cid; di = $di; laps = 0; valid = 0; ms = [int64]0; best = $null; bs = @($null, $null, $null); sec = @($null, $null, $null); cl = @() }; $validLaps[$k] = New-Object System.Collections.ArrayList }
     $a = $agg[$k]; $ms = Ms (Get $l "laptime"); $sp = @(Get $l "splits")
     $a.laps++; if ($ms) { $a.ms += [int64]$ms }
     if ([bool](Get $l "isValidForBest") -and $ms) {
-      $a.valid++
+      $a.valid++; [void]$validLaps[$k].Add([int64]$ms)
       if (-not $a.best -or $ms -lt $a.best) { $a.best = $ms; $a.bs = @((Ms $sp[0]), (Ms $sp[1]), (Ms $sp[2])) }
       for ($i = 0; $i -lt 3; $i++) { $v = Ms $sp[$i]; if ($v -and (-not $a.sec[$i] -or $v -lt $a.sec[$i])) { $a.sec[$i] = $v } }
     }
+  }
+  # "Clean" laps for the consistency stat: valid and within 107% of that stint's best,
+  # so a lap lost in traffic or a spin doesn't count against anyone.
+  foreach ($k in @($agg.Keys)) {
+    $a = $agg[$k]; if (-not $a.best) { continue }
+    $cut = [int64]$a.best * 1.07
+    $a.cl = @($validLaps[$k] | Where-Object { $_ -le $cut })
   }
   $pens = New-Object System.Collections.ArrayList
   foreach ($kind in "penalties", "post_race_penalties") {
@@ -411,21 +428,33 @@ $drivers = @{}
 function D([string]$id) {
   if (-not $drivers.ContainsKey($id)) {
     $drivers[$id] = @{ id = $id; sessions = 0; races = 0; wins = 0; podiums = 0; poles = 0; fl = 0; points = 0; laps = 0; valid = 0; km = 0.0; ms = [int64]0
-      pens = @{}; carLaps = @{}; trackLaps = @{}; pb = @{}; finishes = New-Object System.Collections.ArrayList; first = $null; last = $null; records = 0; dnf = 0 }
+      pens = @{}; carLaps = @{}; trackLaps = @{}; pb = @{}; finishes = New-Object System.Collections.ArrayList; first = $null; last = $null; dnf = 0 }
   }
   return $drivers[$id]
 }
 $tracks = @{}
 function Tk([string]$k) {
-  if (-not $tracks.ContainsKey($k)) { $tracks[$k] = @{ key = $k; laps = 0; sessions = 0; races = 0; km = 0.0; record = $null; best = @{}; s = @($null, $null, $null); last = $null } }
+  # drv: one leaderboard entry per driver + car class ("id|GT3"); crec: record per class;
+  # hist: every time a class record fell; cars: fastest lap per car model.
+  if (-not $tracks.ContainsKey($k)) { $tracks[$k] = @{ key = $k; laps = 0; sessions = 0; races = 0; km = 0.0; record = $null; last = $null
+    drv = @{}; crec = @{}; hist = New-Object System.Collections.ArrayList; cars = @{} } }
   return $tracks[$k]
+}
+$pbEvents = New-Object System.Collections.ArrayList
+# Sample standard deviation of a list of lap times (ms).
+function Lap-Sd($xs) {
+  $n = @($xs).Count; if ($n -lt 2) { return $null }
+  $mean = (@($xs) | Measure-Object -Average).Average
+  $sq = 0.0; foreach ($x in @($xs)) { $sq += ([double]$x - $mean) * ([double]$x - $mean) }
+  return [Math]::Sqrt($sq / ($n - 1))
 }
 $models = @{}
 function Get-ModelStat([int]$m) { if (-not $models.ContainsKey($m)) { $models[$m] = @{ model = $m; laps = 0; wins = 0; drivers = @{}; km = 0.0 } }; return $models[$m] }
 $chron = New-Object System.Collections.ArrayList
 # A name that ends in "." ("Rick R.") would end a sentence with "..": collapse it.
-function Ev([string]$t, [string]$kind, [string]$text, [string]$who = "") { $text = $text -replace '\.\.(?=$|\s)', '.'; [void]$chron.Add([ordered]@{ t = $t; kind = $kind; text = $text; who = $who }) }
-function Fmt([int64]$ms) { $m = [Math]::Floor($ms / 60000); $s = ($ms % 60000) / 1000.0; if ($m -gt 0) { "{0}:{1:00.000}" -f $m, $s } else { "{0:0.000}" -f $s } }
+# $who (a Steam ID) is accepted for the callers' sake but never written out: data.json is public,
+# and Steam IDs never leave this PC.
+function Ev([string]$t, [string]$kind, [string]$text, [string]$who = "") { $text = $text -replace '\.\.(?=$|\s)', '.'; [void]$chron.Add([ordered]@{ t = $t; kind = $kind; text = $text }) }
 $milestones = @(100, 250, 500, 1000, 2500, 5000)
 $kmMilestones = @(500, 1000, 2500, 5000, 10000)
 
@@ -434,11 +463,20 @@ $recent = New-Object System.Collections.ArrayList
 $when = New-Object System.Collections.ArrayList
 foreach ($s in $sessList) {
   $tkey = [string]$s.track; $km = Track-Km $tkey; $tr = Tk $tkey
-  $tr.sessions++; $tr.last = $s.t
   $typeName = @{ P = "Practice"; Q = "Qualifying"; R = "Race" }[[string]$s.type]; if (-not $typeName) { $typeName = [string]$s.type }
-  if ($first) { Ev $s.t "first" ("The lights went out for the first time: {0} at {1}." -f $typeName, (Track-Name $tkey)); $first = $false }
+  # A session nobody drove a lap in (someone joined and left) doesn't count for the track or the
+  # chronicle, the same as for totals and Results.
+  if (@($s.cars | Where-Object { [int]$_.laps -gt 0 }).Count -ge 1) {
+    $tr.sessions++; $tr.last = $s.t
+    if ($first) { Ev $s.t "first" ("The lights went out for the first time: {0} at {1}." -f $typeName, (Track-Name $tkey)); $first = $false }
+  }
   $carById = @{}; foreach ($c in @($s.cars)) { $carById[[int]$c.carId] = $c }
   $sessBest = $null; $lapCountByDriver = @{}
+  # Board as it stood before this session, so a PB reads "P4 -> P2" even when several
+  # drivers improve in the same session (the result file doesn't say who went first).
+  $preBest = @{}; foreach ($kv in $tr.drv.GetEnumerator()) { if ($kv.Value.best) { $preBest[$kv.Key] = [int64]$kv.Value.best.ms } }
+  $preRec = @{}; foreach ($kv in $tr.crec.GetEnumerator()) { $preRec[$kv.Key] = $kv.Value }
+  $sessPb = @{}
   foreach ($st in @($s.stints)) {
     $c = $carById[[int]$st.car]; if (-not $c) { continue }
     $drvs = @($c.drivers); if ($drvs.Count -eq 0) { continue }
@@ -453,28 +491,55 @@ foreach ($s in $sessList) {
     $mm = Get-ModelStat ([int]$c.model); $mm.laps += $n; $mm.km += $km * $n; $mm.drivers[$id] = 1
     foreach ($ms0 in $milestones) { if ($wasLaps -lt $ms0 -and $d.laps -ge $ms0) { Ev $s.t "milestone" ("{0} has driven {1} laps on the 406 server." -f (DN $id), $ms0) $id } }
     foreach ($k0 in $kmMilestones) { if ($wasKm -lt $k0 -and $d.km -ge $k0) { Ev $s.t "milestone" ("{0} passed {1:N0} km on track." -f (DN $id), $k0) $id } }
+    # ---- leaderboard entry for this driver at this track, in this car class ----
+    $model = [int]$c.model; $cls = Car-Class $model; $dk = "$id|$cls"
+    $td = $tr.drv[$dk]
+    if (-not $td) { $td = @{ id = $id; cls = $cls; model = $model; laps = 0; valid = 0; sess = @{}; best = $null; first = $null; sec = @($null, $null, $null); cons = $null }; $tr.drv[$dk] = $td }
+    $td.laps += $n; $td.valid += [int]$st.valid; $td.sess[[string]$s.id] = 1; $td.model = $model
+    $sec = @($st.sec)
+    for ($k = 0; $k -lt 3; $k++) { $v = $sec[$k]; if ($v -and (-not $td.sec[$k] -or [int64]$v -lt $td.sec[$k])) { $td.sec[$k] = [int64]$v } }
+    $clean = @(Get $st "cl")
+    if ($clean.Count -ge 5) { $sd = Lap-Sd $clean; if ($null -ne $sd -and (-not $td.cons -or $sd -lt $td.cons.sd)) { $td.cons = @{ sd = $sd; n = $clean.Count; t = $s.t } } }
     $ms = $st.best
     if ($ms) {
       $ms = [int64]$ms
       $pb = $d.pb[$tkey]
-      if (-not $pb -or $ms -lt $pb.ms) { $d.pb[$tkey] = @{ ms = $ms; model = [int]$c.model; t = $s.t } }
-      $tb = $tr.best[$id]
-      if (-not $tb -or $ms -lt $tb.ms) { $tr.best[$id] = @{ ms = $ms; model = [int]$c.model; t = $s.t; s = @($st.bs) } }
-      if (-not $sessBest -or $ms -lt $sessBest.ms) { $sessBest = @{ ms = $ms; id = $id; model = [int]$c.model } }
+      if (-not $pb -or $ms -lt $pb.ms) { $d.pb[$tkey] = @{ ms = $ms; model = $model; t = $s.t } }
+      if (-not $sessBest -or $ms -lt $sessBest.ms) { $sessBest = @{ ms = $ms; id = $id; model = $model } }
+      if (-not $td.first) { $td.first = @{ ms = $ms; t = $s.t } }
+      if (-not $td.best -or $ms -lt $td.best.ms) {
+        $td.best = @{ ms = $ms; model = $model; t = $s.t; s = @($st.bs); wet = [int]$s.wet; ty = [string]$s.type }
+        $sessPb[$dk] = @{ dk = $dk; id = $id; cls = $cls; model = $model; ms = $ms }   # ranked after the session, below
+      }
+      $cb = $tr.cars[[string]$model]
+      if (-not $cb -or $ms -lt $cb.ms) { $tr.cars[[string]$model] = @{ ms = $ms; who = $id; model = $model; t = $s.t } }
     }
-    $sec = @($st.sec)
-    for ($k = 0; $k -lt 3; $k++) { $v = $sec[$k]; if ($v -and (-not $tr.s[$k] -or [int64]$v -lt $tr.s[$k].ms)) { $tr.s[$k] = @{ ms = [int64]$v; who = $id } } }
   }
-  # lap record (checked once per session, in session order)
-  if ($sessBest -and (-not $tr.record -or $sessBest.ms -lt $tr.record.ms)) {
-    $prev = $tr.record
-    $tr.record = @{ ms = $sessBest.ms; who = $sessBest.id; model = $sessBest.model; t = $s.t }
-    if ($prev) {
-      $beat = if ($prev.who -eq $sessBest.id) { "their own record" } else { DN $prev.who }
-      Ev $s.t "record" ("New {0} lap record: {1} by {2} ({3:0.000} s quicker, beating {4})." -f (Track-Name $tkey), (Fmt $sessBest.ms), (DN $sessBest.id), (($prev.ms - $sessBest.ms) / 1000.0), $beat) $sessBest.id
-    } else {
-      Ev $s.t "record" ("First {0} lap record: {1} by {2}." -f (Track-Name $tkey), (Fmt $sessBest.ms), (DN $sessBest.id)) $sessBest.id
+  # This session's personal bests, slowest first so the feed (newest first) leads with the
+  # fastest. pos = place on the board after the session, was = place before it. Only the
+  # session's fastest lap can take a class record from the pre-session holder.
+  foreach ($e in @($sessPb.Values | Sort-Object { [int64]$_.ms } -Descending)) {
+    $ahead = 0; $aheadPrev = 0; $prevMs = $preBest[$e.dk]
+    foreach ($kv in $tr.drv.GetEnumerator()) {
+      $o = $kv.Value
+      if ($kv.Key -eq $e.dk -or $o.cls -ne $e.cls) { continue }
+      if ($o.best -and $o.best.ms -lt $e.ms) { $ahead++ }
+      if ($prevMs -and $preBest.ContainsKey($kv.Key) -and $preBest[$kv.Key] -lt $prevMs) { $aheadPrev++ }
     }
+    $rec = $preRec[$e.cls]; $isRec = ($ahead -eq 0) -and ((-not $rec) -or $e.ms -lt $rec.ms)
+    [void]$pbEvents.Add([ordered]@{ t = $s.t; who = (DN $e.id); track = $tkey; cls = $e.cls; model = $e.model; ms = $e.ms
+      prev = $(if ($prevMs) { $prevMs } else { $null }); pos = $ahead + 1; was = $(if ($prevMs) { $aheadPrev + 1 } else { $null })
+      rec = [bool]$isRec; beat = $(if ($isRec -and $rec -and $rec.who -ne $e.id) { DN $rec.who } else { $null }) })
+    if ($isRec) {
+      $tr.crec[$e.cls] = @{ ms = $e.ms; who = $e.id; model = $e.model; t = $s.t }
+      [void]$tr.hist.Add([ordered]@{ t = $s.t; ms = $e.ms; who = (DN $e.id); model = $e.model; cls = $e.cls })
+    }
+  }
+  # Overall (any class) lap record, checked once per session. It only marks the record holder's
+  # entry purple in the driver cards' PB lists; the records themselves, their history and the
+  # "took the record" news are on Leaderboards (per class), so they are not chronicle events.
+  if ($sessBest -and (-not $tr.record -or $sessBest.ms -lt $tr.record.ms)) {
+    $tr.record = @{ ms = $sessBest.ms; who = $sessBest.id; model = $sessBest.model; t = $s.t }
   }
   # who took part
   $ran = @($s.cars | Where-Object { [int]$_.laps -gt 0 })
@@ -536,17 +601,8 @@ foreach ($s in $sessList) {
     [void]$recent.Add([ordered]@{ id = $s.id; t = $s.t; type = [string]$s.type; track = $tkey; trackName = (Track-Name $tkey); wet = [int]$s.wet; rows = $rows; fastest = $(if ($fastest) { $fastest.who } else { $null }) })
   }
 }
-# records held
-foreach ($tr in $tracks.Values) { if ($tr.record) { (D $tr.record.who).records++ } }
-
-# ---- presence (time connected, from logs) ----
-$presenceOut = @()
-foreach ($p in @($state.presence)) {
-  if (-not $p.end) { continue }
-  $a = ParseIso $p.t; $b = ParseIso $p.end; $mins = ($b - $a).TotalMinutes; if ($mins -le 0) { continue }
-  if ($drivers.ContainsKey($p.id) -or $Display.ContainsKey($p.id)) { $who = DN $p.id } else { $who = ($p.name -split ' ')[0] }
-  $presenceOut += ,@((UnixMs $a), [int][Math]::Round($mins), $who)
-}
+# Connection times (state.presence) stay in state.json on this PC only: the page doesn't show
+# them, and data.json is public.
 
 # ================= output shapes =================
 $driverOut = @()
@@ -559,7 +615,7 @@ foreach ($d in $drivers.Values) {
   $pbs = @($d.pb.GetEnumerator() | Sort-Object { Track-Name $_.Key } | ForEach-Object { [ordered]@{ track = $_.Key; ms = $_.Value.ms; model = $_.Value.model; t = $_.Value.t; rec = [bool]($tracks[$_.Key].record -and $tracks[$_.Key].record.who -eq $d.id) } })
   $driverOut += [ordered]@{
     name = (DN $d.id); short = (Short $d.id); sessions = $d.sessions; races = $d.races; wins = $d.wins; podiums = $d.podiums; poles = $d.poles; fl = $d.fl
-    points = $d.points; laps = $d.laps; valid = $d.valid; km = [Math]::Round($d.km, 1); hours = [Math]::Round($d.ms / 3600000.0, 2); records = $d.records
+    points = $d.points; laps = $d.laps; valid = $d.valid; km = [Math]::Round($d.km, 1); hours = [Math]::Round($d.ms / 3600000.0, 2)
     pens = $penTotal; penKinds = $d.pens; favCar = $(if ($fav) { [int]$fav.Key } else { $null }); favTrack = $(if ($favT) { $favT.Key } else { $null })
     best = $(if ($fin.Count) { ($fin | Measure-Object -Minimum).Minimum } else { $null }); avg = $(if ($fin.Count) { [Math]::Round(($fin | Measure-Object -Average).Average, 1) } else { $null })
     form = @($d.finishes | Select-Object -Last 6 | ForEach-Object { [ordered]@{ p = $_.p; n = $_.n; track = $_.track; t = $_.t } })
@@ -571,14 +627,22 @@ $driverOut = @($driverOut | Sort-Object @{ e = { $_.points }; Descending = $true
 $trackOut = @()
 foreach ($tr in $tracks.Values) {
   if ($tr.laps -eq 0) { continue }
-  $top = @($tr.best.GetEnumerator() | Sort-Object { [int64]$_.Value.ms } | Select-Object -First 8 | ForEach-Object { [ordered]@{ who = (DN $_.Key); ms = $_.Value.ms; model = $_.Value.model; t = $_.Value.t; s = @($_.Value.s) } })
-  $theo = $null; if ($tr.s[0] -and $tr.s[1] -and $tr.s[2]) { $theo = [int64]$tr.s[0].ms + [int64]$tr.s[1].ms + [int64]$tr.s[2].ms }
-  $sec3 = @($null, $null, $null)
-  for ($k = 0; $k -lt 3; $k++) { if ($tr.s[$k]) { $sec3[$k] = [ordered]@{ ms = $tr.s[$k].ms; who = (DN $tr.s[$k].who) } } }
+  # Full leaderboard: everyone who drove here, fastest first; drivers with no valid lap yet go last.
+  $board = @($tr.drv.Values | Sort-Object @{ e = { if ($_.best) { 0 } else { 1 } } }, @{ e = { if ($_.best) { [int64]$_.best.ms } else { 0 } } }, @{ e = { $_.laps }; Descending = $true } | ForEach-Object {
+    $b = $_.best
+    [ordered]@{
+      who = (DN $_.id); short = (Short $_.id); cls = $_.cls; model = $(if ($b) { $b.model } else { $_.model })
+      ms = $(if ($b) { $b.ms } else { $null }); t = $(if ($b) { $b.t } else { $null }); s = $(if ($b) { @($b.s) } else { @() })
+      wet = $(if ($b) { $b.wet } else { 0 }); ty = $(if ($b) { $b.ty } else { $null })
+      sec = @($_.sec); laps = $_.laps; valid = $_.valid; sess = $_.sess.Count
+      cons = $(if ($_.cons) { [ordered]@{ sd = [int][Math]::Round($_.cons.sd); n = $_.cons.n; t = $_.cons.t } } else { $null })
+      first = $(if ($_.first) { $_.first.ms } else { $null })
+    } })
+  $carBest = @($tr.cars.Values | Sort-Object { [int64]$_.ms } | ForEach-Object { [ordered]@{ model = $_.model; cls = (Car-Class $_.model); ms = $_.ms; who = (DN $_.who); t = $_.t } })
+  # Records, sector bests and the ideal lap are worked out per class on the page from board[].
   $trackOut += [ordered]@{
     key = $tr.key; name = (Track-Name $tr.key); km = (Track-Km $tr.key); laps = $tr.laps; sessions = $tr.sessions; races = $tr.races; dist = [Math]::Round($tr.km, 1); last = $tr.last
-    record = $(if ($tr.record) { [ordered]@{ ms = $tr.record.ms; who = (DN $tr.record.who); model = $tr.record.model; t = $tr.record.t } } else { $null })
-    top = $top; sectors = $sec3; theo = $theo
+    board = $board; hist = @($tr.hist); cars = $carBest
   }
 }
 $trackOut = @($trackOut | Sort-Object { $_.laps } -Descending)
@@ -675,8 +739,8 @@ $data = [ordered]@{
   models   = @($modelOut)
   recent   = @($recent | Select-Object -Last 15)
   chronicle= @($chron | Select-Object -Last 80)
+  pbs      = @($pbEvents | Select-Object -Last 80)
   when     = @($when)
-  presence = @($presenceOut | Select-Object -Last 2000)
   samples  = @($samples)
   boots    = @($boots)
   hangs    = @($hangs)

@@ -9,22 +9,53 @@ a collector on the server PC, a `data.json` pushed to GitHub, and a page on GitH
 goes in it: `collector\config.ps1` and `collector\state.json` are gitignored, and the server's
 passwords live in `C:\ACCServer\cfg`, outside the repo.
 
-**What's on it**
+**What's on it.** Two tabs, with one rule so nothing shows up twice: **Paddock** is the server,
+races, people and history; **Leaderboards** is anything ranked by lap time.
+
+Paddock, top to bottom:
 
 | Section | Where the data comes from |
 |---|---|
-| Live status: up/down, track, session, weather, format, uptime, how many are connected | the server process, its deployed `cfg\*.json`, TCP connections to the game port, the UDP ping |
+| Top bar (both tabs): server status + "updated X ago" | the server process, the UDP ping, `data.json`'s timestamp |
+| Live status: track (links to its leaderboard), session, weather, format, running time, how many are connected | the server process, its deployed `cfg\*.json`, TCP connections to the game port |
 | On the server now (names) | join/leave lines in the server log (see "Tuning" below) |
-| The ledger, Championship, Honours | every session in `server\results\*.json` |
-| Lap records (per track: record, top 5, best sectors, theoretical best) | valid laps in the result files (cut laps don't count) |
-| Results (last 15 sessions, full classification) | result files |
-| Drivers (wins, podiums, poles, records, laps, km, hours, clean-lap %, PBs) | result files |
-| Garage, When we race | result files |
-| Chronicle (wins, new lap records, debuts, lap/km milestones) | worked out from the result files in order |
+| Hot laps strip: the current track's record and holder, the one link across to Leaderboards | per-track boards, see "Leaderboards" below |
+| Results (last 15 sessions, full classification; the newest race opens) | `server\results\*.json` |
+| Race championship (points, wins, podiums, poles, fastest laps, form) | result files |
+| Chronicle (wins, debuts, lap/km milestones) | worked out from the result files in order |
+| Drivers (race points, wins, podiums, poles, sessions, laps, km, hours, valid-lap %, PBs per track linking to each board) | result files |
+| Honours (winningest, pole sitter, iron man, Mr Clean, track limits enjoyer, purple patch; ties share a title) | result files |
+| Garage, When we race, The ledger (all-time totals) | result files |
 | Pit wall (uptime, boots, hang restarts, backups, connected + RAM charts) | collector samples, archived logs, `..\watch_server.log`, `..\Backups` |
 
-Championship points are 25-18-15-12-10-8-6-4-2-1 for every race with **at least two cars** that
-did a lap. Poles come from qualifying (two or more cars), fastest laps from the race.
+Race championship points are 25-18-15-12-10-8-6-4-2-1 for every race with **at least two cars**
+that did a lap. Poles come from qualifying (two or more cars), fastest laps from the race.
+
+## Leaderboards (`#lb`)
+
+The second tab in the top bar (<https://cgbeaulieu.github.io/ACCServer/#lb>, or `#lb/<track>` for
+one track, e.g. `#lb/spa`) is the crew's competition page. Its look borrows from
+[w-racingteam.com](https://www.w-racingteam.com/): black, red and white full-width bands, giant
+ghosted words behind the headings, countdown-style tiles and stacked driver cards. Everything is
+worked out from valid laps in the result files, per car class (GT3 never ranks against GT4; class
+buttons appear only once more than one class has times).
+
+| Band | What it shows |
+|---|---|
+| Hero | PBs and records set this week, days the oldest record has stood, the closest P1-P2 gap anywhere (both click through to that track), an **"I am"** picker (remembered per browser: highlights your rows, sets your head-to-head and "Your target") and the track picker showing every track's record and holder. The server's current track comes first, with a live dot. |
+| Track record (red) | Record time, holder, car, average km/h, how long it has stood (days/hours/minutes), who it was taken from, the best S1/S2/S3 with who holds each, and the best sectors combined |
+| Hot lap leaderboard | "Your target" (gap to the driver ahead and to the record), a top-3 podium, track awards (closest battle, most improved, metronome, most laps here), the full board rankable by lap, S1, S2, S3, ideal lap or consistency, the record's progression over time, and the fastest lap per car model |
+| Hot lap championship (white) | Each track's board scored 25-18-15-12-10-8-6-4-2-1 once two drivers have a time there; records held, sector crowns, pace (average % of each record) and every driver's place on every track |
+| Fresh times | The latest PBs and records with deltas and places gained (`pbs` in `data.json`, last 80) |
+| Speed trap (red) | Fastest laps by **average** speed (track length ÷ lap time). ACC's server doesn't log speed-trap or top speed, so this is the honest stand-in. |
+| Head to head | Any two drivers across every shared track: tracks and sectors won, average gap, per-track diverging bars |
+
+Definitions: a **valid** lap is one ACC didn't invalidate (no cutting). Sectors are each driver's
+best S1/S2/S3 at that track from any valid lap; the ideal lap adds them up. Consistency is the
+standard deviation of a driver's best run of 5+ **steady** laps (valid and within 107% of that
+run's best). A PB's places are worked out at the end of its
+session (before → after), and only a session's fastest lap can take a record, since the result
+file doesn't say who set their lap first.
 
 ## How it works
 
@@ -41,7 +72,8 @@ process, TCP, UDP ping ─┘
 - **Result files** (`dumpLeaderboards: 1` in `C:\ACCServer\cfg\settings.json`) are written once
   per session, when it ends. They are UTF-16 LE and repeat `"sessionType"`, so the collector reads
   them with .NET's JavaScriptSerializer rather than `ConvertFrom-Json`. Sessions nobody drove in are
-  skipped. Laps are summed per driver per session ("stints") in `state.json`, which keeps it small.
+  skipped. Laps are summed per driver per session ("stints") in `state.json`, which keeps it small;
+  each stint also keeps its clean lap times (`cl`) for the consistency stat.
 - **Logs**: ACC keeps one `log\server.log` and overwrites it each boot.
   `C:\ACCServer\backup_saves.ps1` archives each run's log to `C:\ACCServer\logs\server_<boot time>.log`.
   Each log line starts with milliseconds since boot, so line time = boot time + that offset. The
@@ -49,7 +81,8 @@ process, TCP, UDP ping ─┘
   connected **count** comes from live TCP connections and is always current.
 - **Privacy**: Steam IDs never leave this PC. ACC profile names are often real names, so drivers
   show as "First L." by default. Change that with `NameStyle` / `Aliases` in `collector\config.ps1`.
-  The join password is not on the page.
+  The join password is not on the page. Join/leave times (`presence` in `state.json`) stay on this
+  PC too: the page doesn't show them, so they aren't published in `data.json`.
 
 `collector\state.json` is the long-term history. Don't delete it (if you do, `-Rebuild` re-reads
 every result file still in `server\results` and the backups).
