@@ -9,46 +9,33 @@ a collector on the server PC, a `data.json` pushed to GitHub, and a page on GitH
 goes in it: `collector\config.ps1` and `collector\state.json` are gitignored, and the server's
 passwords live in `C:\ACCServer\cfg`, outside the repo.
 
-**What's on it.** Two tabs, with one rule so nothing shows up twice: **Paddock** is the server,
-races, people and history; **Leaderboards** is anything ranked by lap time.
+**What's on it.** One site, five pages, styled after [w-racingteam.com](https://www.w-racingteam.com/)
+(inspired by, not copied: our own "406" wordmark, no WRT names or images). Every page opens with a
+black hero and continues in full-width black / red / white bands, each with a giant ghost word behind
+its heading; red appears once per page for that page's feature. One set of components is used
+everywhere: driver plates (the signature card), selector pills, tiles, one table style, news rows,
+session cards, trophies, gold numbers. Each fact is shown in exactly one place; other places only
+link to it.
 
-Paddock, top to bottom:
+| Page (`#hash`) | Bands | Where the data comes from |
+|---|---|---|
+| **Home** (`#home`) | Lead story (the newest record, win, PB or milestone, as a headline with the driver's plate) · **Your move** (pick yourself once: your race and hot-lap championship places with ▲▼ since your last visit, tracks to attack with the gap to the car ahead, records you're defending, tracks you haven't driven) · **On track now** (red: track, session, weather, weekend format with the current session ringed, who's on, the record to beat, how to join) · **Paddock news** (PBs, records, wins, debuts and milestones with filters; bursts of PBs fold into one row; NEW marks what arrived since your last visit) · **Pit wall** strip (uptime, boots, hang restarts, backups; opens to the connected + RAM charts) | the server process, its deployed `cfg\*.json`, TCP connections, the server log, result files, collector samples, `..\watch_server.log`, `..\Backups` |
+| **Leaderboards** (`#leaderboards/<track>`) | Track picker (live track first; closest-fight and longest-reign shortcuts) · **Track record** (red: time, holder, car, km/h, unbeaten for, best S1-S3 and who holds them, ideal lap) · **The board** (podium plates, track awards, the full board rankable by lap / S1 / S2 / S3 / ideal / consistency, your target under your row, record progression, fastest per car) · **Standings** (white: race championship and hot-lap championship) | valid laps in the result files, per car class |
+| **Results** (`#results/<session>`) | Session cards with filters (the newest race is selected) · **Classification** (red: the selected session) · **When we race** (white: weekday x hour heat map and the busiest slot) | result files |
+| **Drivers** (`#drivers/<name>`) | The grid of driver plates · **Profile** (red: wins, podiums, poles, sessions, laps, km, hours, valid-lap %, favourites, penalties, PBs per track) · **Head to head** (the profile driver against anyone) · **The garage** (white: every car by laps) | result files |
+| **Hall of Fame** (`#hall-of-fame`) | Trophy shelf (winningest, pole sitter, iron man, Mr Clean, track limits enjoyer, purple patch; ties share a trophy) · **Speed trap** (red: fastest laps by average speed) · **The 406 in numbers** (all-time totals) | result files |
 
-| Section | Where the data comes from |
-|---|---|
-| Top bar (both tabs): server status + "updated X ago" | the server process, the UDP ping, `data.json`'s timestamp |
-| Live status: track (links to its leaderboard), session, weather, format, running time, how many are connected | the server process, its deployed `cfg\*.json`, TCP connections to the game port |
-| On the server now (names) | join/leave lines in the server log (see "Tuning" below) |
-| Hot laps strip: the current track's record and holder, the one link across to Leaderboards | per-track boards, see "Leaderboards" below |
-| Results (last 15 sessions, full classification; the newest race opens) | `server\results\*.json` |
-| Race championship (points, wins, podiums, poles, fastest laps, form) | result files |
-| Chronicle (wins, debuts, lap/km milestones) | worked out from the result files in order |
-| Drivers (race points, wins, podiums, poles, sessions, laps, km, hours, valid-lap %, PBs per track linking to each board) | result files |
-| Honours (winningest, pole sitter, iron man, Mr Clean, track limits enjoyer, purple patch; ties share a title) | result files |
-| Garage, When we race, The ledger (all-time totals) | result files |
-| Pit wall (uptime, boots, hang restarts, backups, connected + RAM charts) | collector samples, archived logs, `..\watch_server.log`, `..\Backups` |
+The top bar (every page) has the five pages, the server status with "updated X ago", and the **YOU**
+chip: pick your name once (saved in that browser only) and your rows light up everywhere and Home
+shows your targets. Links from before the redesign (`#lb/<track>`, `#paddock`, `#standings`, `#join`,
+`#pitwall` ...) still work. `?demo` shows sample data.
 
 Race championship points are 25-18-15-12-10-8-6-4-2-1 for every race with **at least two cars**
-that did a lap. Poles come from qualifying (two or more cars), fastest laps from the race.
-
-## Leaderboards (`#lb`)
-
-The second tab in the top bar (<https://cgbeaulieu.github.io/ACCServer/#lb>, or `#lb/<track>` for
-one track, e.g. `#lb/spa`) is the crew's competition page. Its look borrows from
-[w-racingteam.com](https://www.w-racingteam.com/): black, red and white full-width bands, giant
-ghosted words behind the headings, countdown-style tiles and stacked driver cards. Everything is
-worked out from valid laps in the result files, per car class (GT3 never ranks against GT4; class
-buttons appear only once more than one class has times).
-
-| Band | What it shows |
-|---|---|
-| Hero | PBs and records set this week, days the oldest record has stood, the closest P1-P2 gap anywhere (both click through to that track), an **"I am"** picker (remembered per browser: highlights your rows, sets your head-to-head and "Your target") and the track picker showing every track's record and holder. The server's current track comes first, with a live dot. |
-| Track record (red) | Record time, holder, car, average km/h, how long it has stood (days/hours/minutes), who it was taken from, the best S1/S2/S3 with who holds each, and the best sectors combined |
-| Hot lap leaderboard | "Your target" (gap to the driver ahead and to the record), a top-3 podium, track awards (closest battle, most improved, metronome, most laps here), the full board rankable by lap, S1, S2, S3, ideal lap or consistency, the record's progression over time, and the fastest lap per car model |
-| Hot lap championship (white) | Each track's board scored 25-18-15-12-10-8-6-4-2-1 once two drivers have a time there; records held, sector crowns, pace (average % of each record) and every driver's place on every track |
-| Fresh times | The latest PBs and records with deltas and places gained (`pbs` in `data.json`, last 80) |
-| Speed trap (red) | Fastest laps by **average** speed (track length ÷ lap time). ACC's server doesn't log speed-trap or top speed, so this is the honest stand-in. |
-| Head to head | Any two drivers across every shared track: tracks and sectors won, average gap, per-track diverging bars |
+that did a lap. Poles come from qualifying (two or more cars), fastest laps from the race. The
+hot-lap championship scores each track's board the same way once two drivers have a time there.
+Everything lap-time related is per car class (GT3 never ranks against GT4; class buttons appear
+only once more than one class has times). Speed is **average** lap speed (track length ÷ lap
+time): ACC's server doesn't log speed-trap or top speed.
 
 Definitions: a **valid** lap is one ACC didn't invalidate (no cutting). Sectors are each driver's
 best S1/S2/S3 at that track from any valid lap; the ideal lap adds them up. Consistency is the
