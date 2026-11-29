@@ -1,0 +1,545 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>406 ACC Paddock</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:ital,wght@0,400;0,600;0,700;0,900;1,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07080a; --carbon:#0c0e11; --panel:#111419; --panel2:#171b21; --row:#141820; --row2:#10141a;
+  --line:#232831; --line2:#2e3540;
+  --ink:#eef1f5; --dim:#a3abb7; --faint:#68717e;
+  --red:#e4202e; --red-deep:#8e0f19; --yellow:#ffcc00; --purple:#b25cff; --green:#2fd673; --blue:#3aa0ff; --orange:#ff8a1f;
+  --gold:#f3c74f; --silver:#c9d1dc; --bronze:#d08a4e;
+  --ui:"Titillium Web",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--ui);font-size:16px;line-height:1.45;min-height:100vh;
+  background:
+    radial-gradient(90% 40% at 50% -10%, rgba(228,32,46,.18), transparent 70%),
+    repeating-linear-gradient(45deg, rgba(255,255,255,.012) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.25) 0 2px, transparent 2px 6px),
+    var(--bg);
+  background-attachment:fixed}
+a{color:var(--yellow)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 80px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.dim{color:var(--dim)} .faint{color:var(--faint)}
+.purple{color:var(--purple)} .green{color:var(--green)} .yellow{color:var(--yellow)} .red{color:var(--red)}
+
+/* ---------- top bar ---------- */
+.kerb{height:6px;background:repeating-linear-gradient(90deg,var(--red) 0 28px,#f4f4f4 28px 56px)}
+header.hero{position:relative;padding:28px 0 18px;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 28px;justify-content:space-between}
+.logo{display:flex;align-items:baseline;gap:12px}
+.logo .num{font-weight:900;font-style:italic;font-size:64px;line-height:.85;letter-spacing:-2px;
+  background:linear-gradient(180deg,#fff 0%,#e9edf2 55%,#9aa3ae 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  text-shadow:0 0 30px rgba(228,32,46,.25)}
+.logo .acc{font-weight:900;font-style:italic;font-size:30px;color:var(--red);letter-spacing:1px}
+.tag{font-size:13px;letter-spacing:.28em;text-transform:uppercase;color:var(--dim);margin-top:8px}
+.statusbox{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:7px 14px 7px 12px;border-radius:3px;font-weight:700;letter-spacing:.18em;font-size:13px;text-transform:uppercase;
+  background:var(--panel2);border:1px solid var(--line2)}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--faint)}
+.pill.on{border-color:rgba(47,214,115,.5);color:var(--green)} .pill.on i{background:var(--green);box-shadow:0 0 0 0 rgba(47,214,115,.6);animation:pulse 2s infinite}
+.pill.off{border-color:rgba(228,32,46,.6);color:var(--red)} .pill.off i{background:var(--red)}
+.pill.warn{border-color:rgba(255,204,0,.6);color:var(--yellow)} .pill.warn i{background:var(--yellow)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,214,115,.55)}70%{box-shadow:0 0 0 9px rgba(47,214,115,0)}100%{box-shadow:0 0 0 0 rgba(47,214,115,0)}}
+.upd{font-size:12px;color:var(--faint);letter-spacing:.06em}
+.demo-flag{display:inline-block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--yellow);border:1px dashed var(--yellow);padding:3px 8px}
+
+/* ---------- panels ---------- */
+.panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:4px;position:relative;overflow:hidden}
+.panel.accent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--red)}
+h2{font-size:15px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;margin:46px 0 4px;display:flex;align-items:center;gap:12px}
+h2::before{content:"";width:18px;height:18px;flex:none;background:linear-gradient(135deg,var(--red) 50%,transparent 50%)}
+h2 .sub{font-weight:400;letter-spacing:.06em;text-transform:none;color:var(--faint);font-size:14px}
+.lead{color:var(--dim);font-size:14px;margin:0 0 14px 30px}
+.empty{padding:26px 20px;text-align:center;color:var(--dim)}
+.empty b{display:block;color:var(--ink);font-size:18px;margin-bottom:4px}
+
+/* ---------- live strip ---------- */
+.live{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--panel)}
+.cell{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-width:0}
+.cell .k{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--faint)}
+.cell .v{font-size:22px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .s{font-size:13px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell.wide{grid-column:span 2}
+.joinbar{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin-top:14px}
+.join{padding:16px 18px}
+.join h3,.ontrack h3{margin:0 0 8px;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--yellow)}
+.join ol{margin:0;padding-left:20px;color:var(--dim)} .join li{margin:3px 0} .join b{color:var(--ink)}
+.ontrack{padding:16px 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:var(--row);border:1px solid var(--line2);border-radius:3px;padding:5px 10px 5px 0;font-weight:600}
+.chip .bar{width:4px;align-self:stretch;border-radius:2px 0 0 2px}
+.chip small{color:var(--faint);font-weight:400}
+
+nav.jump{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+nav.jump a{color:var(--dim);text-decoration:none;font-size:12px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);border-radius:3px;background:var(--panel)}
+nav.jump a:hover{color:var(--ink);border-color:var(--red)}
+
+/* ---------- ledger ---------- */
+.tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.tile{padding:14px 14px 12px;text-align:left}
+.tile .n{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1.1}
+.tile .l{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-top:4px}
+
+/* ---------- timing tables ---------- */
+.tt{width:100%;border-collapse:separate;border-spacing:0 3px;font-size:15px}
+.tt th{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:600;text-align:left;padding:4px 10px}
+.tt td{background:var(--row);padding:8px 10px;white-space:nowrap}
+.tt tr:nth-child(even) td{background:var(--row2)}
+.tt td:first-child{border-radius:3px 0 0 3px} .tt td:last-child{border-radius:0 3px 3px 0}
+.tt .r{text-align:right}
+.tt .c{text-align:center}
+.pos{display:inline-grid;place-items:center;width:30px;height:26px;border-radius:3px;background:#222831;font-weight:900;font-family:var(--mono);font-size:14px}
+.pos.p1{background:var(--gold);color:#1a1400} .pos.p2{background:var(--silver);color:#14181d} .pos.p3{background:var(--bronze);color:#1c0e02}
+.drv{display:flex;align-items:center;gap:10px;min-width:0}
+.drv .stripe{width:4px;height:22px;border-radius:2px;flex:none}
+.drv .nm{font-weight:700;overflow:hidden;text-overflow:ellipsis}
+.code{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.1em}
+.pts{font-family:var(--mono);font-weight:700;font-size:17px}
+.form{display:inline-flex;gap:3px}
+.form span{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 3px;border-radius:2px;font-family:var(--mono);font-size:11px;font-weight:700;background:#262c35;color:var(--dim)}
+.form .f1{background:var(--gold);color:#1a1400} .form .f2{background:var(--silver);color:#111} .form .f3{background:var(--bronze);color:#1c0e02}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.scroll::-webkit-scrollbar{height:6px} .scroll::-webkit-scrollbar-thumb{background:var(--line2);border-radius:3px}
+
+/* ---------- records ---------- */
+.recs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px}
+.rec{padding:16px 16px 12px}
+.rec .tn{font-weight:900;font-size:20px;letter-spacing:.02em;line-height:1.1}
+.rec .tl{font-size:12px;color:var(--faint);letter-spacing:.12em;text-transform:uppercase}
+.rec .time{font-family:var(--mono);font-weight:700;font-size:34px;color:var(--purple);margin:8px 0 0;text-shadow:0 0 22px rgba(178,92,255,.35)}
+.rec .by{font-size:14px;color:var(--dim)} .rec .by b{color:var(--ink)}
+.sect{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 10px}
+.sect > div{background:var(--row);border-radius:3px;padding:5px 8px;border-top:2px solid var(--purple)}
+.sect .k{font-size:10px;letter-spacing:.2em;color:var(--faint)} .sect .v{font-family:var(--mono);font-size:13px} .sect .w{font-size:11px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini{width:100%;border-collapse:collapse;font-size:14px}
+.mini td{padding:4px 0;border-top:1px solid var(--line)}
+.mini td.r{text-align:right;font-family:var(--mono)}
+.theo{font-size:12px;color:var(--faint);margin-top:8px}
+
+/* ---------- results ---------- */
+.sessions{display:flex;flex-direction:column;gap:10px}
+details.sess{padding:0}
+details.sess summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:14px 16px}
+details.sess summary::-webkit-details-marker{display:none}
+details.sess summary::after{content:"+";margin-left:auto;font-family:var(--mono);color:var(--faint);font-size:20px;line-height:1}
+details.sess[open] summary::after{content:"\2212"}
+.badge{font-weight:900;font-size:12px;letter-spacing:.16em;padding:3px 8px;border-radius:2px;text-transform:uppercase}
+.badge.R{background:var(--red);color:#fff} .badge.Q{background:var(--yellow);color:#1a1400} .badge.P{background:#2a313b;color:var(--dim)}
+.badge.wet{background:#163a5c;color:#9fd0ff}
+.sess .st{font-weight:700;font-size:17px}
+.sess .sd{color:var(--faint);font-size:14px}
+.sess .win{color:var(--dim);font-size:14px} .sess .win b{color:var(--ink)}
+.sess .body{padding:0 12px 12px}
+
+/* ---------- drivers ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{padding:16px}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .avatar{width:46px;height:46px;border-radius:4px;display:grid;place-items:center;font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;flex:none}
+.card .nm{font-weight:900;font-size:20px;line-height:1.1}
+.card .sub{font-size:13px;color:var(--dim)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 10px}
+.stats > div{background:var(--row);border-radius:3px;padding:6px 8px}
+.stats .n{font-family:var(--mono);font-weight:700;font-size:18px}
+.stats .l{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint)}
+.facts{font-size:14px;color:var(--dim);display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+.facts b{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbs{margin-top:10px;font-size:13px}
+.pbs summary{cursor:pointer;color:var(--faint);letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.pbs table{width:100%;border-collapse:collapse;margin-top:6px}
+.pbs td{padding:3px 0;border-top:1px solid var(--line)} .pbs td.r{text-align:right;font-family:var(--mono)}
+
+/* ---------- honours ---------- */
+.honours{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.hon{padding:14px 14px 12px}
+.hon .k{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow)}
+.hon .w{font-weight:900;font-size:19px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hon .d{font-size:13px;color:var(--dim)}
+
+/* ---------- garage ---------- */
+.garage{padding:14px 16px}
+.gbar{display:grid;grid-template-columns:minmax(120px,260px) 1fr auto;gap:12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.gbar:first-child{border-top:0}
+.gbar .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gbar .track{height:12px;background:var(--row);border-radius:2px;overflow:hidden}
+.gbar .fill{height:100%;border-radius:2px}
+.gbar .v{font-family:var(--mono);font-size:13px;color:var(--dim);white-space:nowrap}
+
+/* ---------- heat ---------- */
+.heatwrap{padding:14px 16px}
+.hgrid{display:grid;grid-template-columns:38px repeat(24,minmax(0,1fr));gap:2px;font-size:10px;color:var(--faint)}
+.hgrid .hc{aspect-ratio:1/1;border-radius:2px;background:var(--row)}
+.hgrid .hl{display:flex;align-items:center}
+.hgrid .hh{text-align:center}
+
+/* ---------- chronicle ---------- */
+.chron{padding:6px 16px}
+.ev{display:grid;grid-template-columns:110px 26px 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-child{border-top:0}
+.ev .when{font-size:13px;color:var(--faint);font-family:var(--mono)}
+.ev .ic{width:22px;height:22px;border-radius:3px;display:grid;place-items:center;font-size:12px;font-weight:900}
+.ev.record .ic{background:rgba(178,92,255,.2);color:var(--purple)} .ev.win .ic{background:rgba(243,199,79,.2);color:var(--gold)}
+.ev.debut .ic{background:rgba(58,160,255,.18);color:var(--blue)} .ev.milestone .ic{background:rgba(47,214,115,.16);color:var(--green)}
+.ev.first .ic{background:rgba(228,32,46,.2);color:var(--red)}
+
+/* ---------- pit wall ---------- */
+.pit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.charts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.chart{padding:14px 16px}
+.chart h3{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.chart .cs{font-size:13px;color:var(--faint);margin-bottom:8px}
+.chart svg{display:block;width:100%;height:120px}
+
+footer{margin-top:56px;color:var(--faint);font-size:13px;text-align:center}
+footer a{color:var(--dim)}
+
+@media (max-width:900px){
+  .live{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pit{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .joinbar,.charts{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .logo .num{font-size:50px} .logo .acc{font-size:24px}
+  .statusbox{align-items:flex-start}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cell .v{font-size:19px}
+  .recs,.cards{grid-template-columns:1fr}
+  .ev{grid-template-columns:84px 24px 1fr}
+  .gbar{grid-template-columns:110px 1fr auto}
+  .tt{font-size:14px}
+  .hide-sm{display:none}
+  h2{flex-wrap:wrap;row-gap:2px} h2 .sub{flex-basis:100%;padding-left:30px}
+}
+</style>
+</head>
+<body>
+<div class="kerb"></div>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <div class="logo"><span class="num">406</span><span class="acc">ACC</span></div>
+      <div class="tag">Assetto Corsa Competizione &middot; the 406 paddock</div>
+      <div id="demo" style="margin-top:10px"></div>
+    </div>
+    <div class="statusbox">
+      <span class="pill" id="pill"><i></i><span>Loading</span></span>
+      <span class="upd" id="upd"></span>
+    </div>
+  </header>
+
+  <section class="live" id="live"></section>
+  <div class="joinbar">
+    <div class="panel accent join">
+      <h3>How to join</h3>
+      <ol>
+        <li>Open <b>Assetto Corsa Competizione</b> on PC (Steam).</li>
+        <li><b>Multiplayer</b> &rarr; <b>Server list</b>, then search <b>406</b>.</li>
+        <li>Pick <b id="joinname">406 ACC Server</b> and enter the crew password (ask in the group chat).</li>
+        <li id="joincar">Choose a GT3 car. The server only lets in its car class.</li>
+      </ol>
+    </div>
+    <div class="panel ontrack">
+      <h3>On the server now</h3>
+      <div id="ontrack"></div>
+    </div>
+  </div>
+
+  <nav class="jump">
+    <a href="#standings">Standings</a><a href="#records">Lap records</a><a href="#results">Results</a><a href="#drivers">Drivers</a>
+    <a href="#honours">Honours</a><a href="#garage">Garage</a><a href="#chronicle">Chronicle</a><a href="#pitwall">Pit wall</a>
+  </nav>
+
+  <h2 id="ledger-h">The ledger <span class="sub">everything the 406 has driven</span></h2>
+  <section class="tiles" id="ledger" style="margin-top:12px"></section>
+
+  <h2 id="standings">Championship <span class="sub">race points 25-18-15-12-10-8-6-4-2-1</span></h2>
+  <p class="lead">Every race with at least two cars counts. Poles come from qualifying, fastest laps from the race.</p>
+  <section class="panel scroll" id="standings-t" style="padding:6px 10px"></section>
+
+  <h2 id="records">Lap records <span class="sub">fastest valid lap at each track</span></h2>
+  <p class="lead">Any session counts, practice included. Cut laps don't. <span class="purple">Purple</span> is the best ever, like the in-game timing screen.</p>
+  <section class="recs" id="recs"></section>
+
+  <h2 id="results">Results <span class="sub">the latest sessions, newest first</span></h2>
+  <section class="sessions" id="sessions"></section>
+
+  <h2 id="drivers">Drivers <span class="sub">the 406 grid</span></h2>
+  <section class="cards" id="cards"></section>
+
+  <h2 id="honours">Honours <span class="sub">titles for the paddock</span></h2>
+  <section class="honours" id="hon"></section>
+
+  <h2 id="garage">Garage <span class="sub">laps driven per car</span></h2>
+  <section class="panel garage" id="garage-b"></section>
+
+  <h2 id="when-h">When we race <span class="sub">sessions by weekday and hour, in your time zone</span></h2>
+  <section class="panel heatwrap"><div class="hgrid" id="heat"></div></section>
+
+  <h2 id="chronicle">Chronicle <span class="sub">wins, records, debuts and milestones</span></h2>
+  <section class="panel chron" id="chron"></section>
+
+  <h2 id="pitwall">Pit wall <span class="sub">how the server itself is doing, last 7 days</span></h2>
+  <section class="pit" id="pit"></section>
+  <div class="charts">
+    <section class="panel chart"><h3>Connected</h3><div class="cs">Drivers and spectators on the server. Red bands: server down.</div><div id="ch-conn"></div></section>
+    <section class="panel chart"><h3>Memory</h3><div class="cs">RAM used by the server (MB).</div><div id="ch-ram"></div></section>
+  </div>
+
+  <footer>
+    Updated by the server PC every few minutes &middot; <a href="?demo" id="demolink">see it with sample data</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var DEMO = /[?&]demo\b/.test(location.search);
+  var SRC = DEMO ? "data.sample.json" : "data.json";
+  var REFRESH = 90000;
+  var D = null;
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]; }); }
+  function n0(x){ return (x || 0).toLocaleString(); }
+  function lap(ms){ if (!ms) return "&ndash;"; var m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return (m ? m + ":" + (s < 10 ? "0" : "") : "") + s.toFixed(3); }
+  function secs(ms){ return ms ? (ms / 1000).toFixed(3) : "&ndash;"; }
+  function race(ms){ if (!ms) return "&ndash;"; var h = Math.floor(ms / 3600000), m = Math.floor(ms % 3600000 / 60000), s = (ms % 60000) / 1000; return (h ? h + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (s < 10 ? "0" : "") + s.toFixed(3); }
+  function dt(iso){ return iso ? new Date(iso) : null; }
+  function dshort(iso){ var d = dt(iso); return d ? d.toLocaleDateString(undefined, { month: "short", day: "numeric" }) : ""; }
+  function dlong(iso){ var d = dt(iso); return d ? d.toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) + " " + d.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) : ""; }
+  function ago(ms){ var s = Math.max(0, (Date.now() - ms) / 1000); if (s < 90) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; if (s < 86400 * 2) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " days ago"; }
+  function dur(ms){ var m = Math.floor(ms / 60000); if (m < 60) return m + " min"; var h = Math.floor(m / 60); if (h < 48) return h + " h " + (m % 60) + " min"; return Math.floor(h / 24) + " d " + (h % 24) + " h"; }
+
+  // ---- ACC car models (ServerAdminHandbook.pdf IX.3) -> [name, brand] ----
+  var CARS = {0:["Porsche 991 GT3 R","porsche"],1:["Mercedes-AMG GT3","mercedes"],2:["Ferrari 488 GT3","ferrari"],3:["Audi R8 LMS","audi"],4:["Lamborghini Huracán GT3","lambo"],
+    5:["McLaren 650S GT3","mclaren"],6:["Nissan GT-R Nismo GT3 2018","nissan"],7:["BMW M6 GT3","bmw"],8:["Bentley Continental GT3 2018","bentley"],9:["Porsche 991 II GT3 Cup","porsche"],
+    10:["Nissan GT-R Nismo GT3 2017","nissan"],11:["Bentley Continental GT3 2016","bentley"],12:["Aston Martin V12 Vantage GT3","aston"],13:["Lamborghini Gallardo R-EX","lambo"],
+    14:["Emil Frey Jaguar G3","jaguar"],15:["Lexus RC F GT3","lexus"],16:["Lamborghini Huracán GT3 Evo","lambo"],17:["Honda NSX GT3","honda"],18:["Lamborghini Huracán Super Trofeo","lambo"],
+    19:["Audi R8 LMS Evo","audi"],20:["Aston Martin V8 Vantage GT3","aston"],21:["Honda NSX GT3 Evo","honda"],22:["McLaren 720S GT3","mclaren"],23:["Porsche 911 II GT3 R","porsche"],
+    24:["Ferrari 488 GT3 Evo","ferrari"],25:["Mercedes-AMG GT3 2020","mercedes"],26:["Ferrari 488 Challenge Evo","ferrari"],27:["BMW M2 CS Racing","bmw"],28:["Porsche 911 GT3 Cup (992)","porsche"],
+    29:["Lamborghini Huracán ST Evo2","lambo"],30:["BMW M4 GT3","bmw"],31:["Audi R8 LMS GT3 Evo II","audi"],32:["Ferrari 296 GT3","ferrari"],33:["Lamborghini Huracán GT3 Evo2","lambo"],
+    34:["Porsche 992 GT3 R","porsche"],35:["McLaren 720S GT3 Evo","mclaren"],36:["Ford Mustang GT3","ford"],
+    50:["Alpine A110 GT4","alpine"],51:["Aston Martin V8 Vantage GT4","aston"],52:["Audi R8 LMS GT4","audi"],53:["BMW M4 GT4","bmw"],55:["Chevrolet Camaro GT4.R","chevrolet"],
+    56:["Ginetta G55 GT4","ginetta"],57:["KTM X-Bow GT4","ktm"],58:["Maserati MC GT4","maserati"],59:["McLaren 570S GT4","mclaren"],60:["Mercedes-AMG GT4","mercedes"],61:["Porsche 718 Cayman GT4","porsche"],
+    80:["Audi R8 LMS GT2","audi"],82:["KTM X-Bow GT2","ktm"],83:["Maserati MC20 GT2","maserati"],84:["Mercedes-AMG GT2","mercedes"],85:["Porsche 911 GT2 RS CS Evo","porsche"],86:["Porsche 935","porsche"]};
+  var BRAND = {porsche:"#d9d9d9",mercedes:"#00a19c",ferrari:"#e8002d",audi:"#b9bec7",lambo:"#d8b400",mclaren:"#ff8000",nissan:"#c3002f",bmw:"#1c69d4",bentley:"#2f7d4a",
+    aston:"#00806f",jaguar:"#4f8f5d",lexus:"#8a96a8",honda:"#f2333a",ford:"#2f6bff",alpine:"#2a7bff",chevrolet:"#d6a400",ginetta:"#d0612c",ktm:"#ff6a00",maserati:"#3a5bb5"};
+  function carName(m){ return CARS[m] ? CARS[m][0] : (m == null ? "" : "Car #" + m); }
+  function carColor(m){ return CARS[m] ? BRAND[CARS[m][1]] : "#6b7480"; }
+  var SESS = { P: "Practice", Q: "Qualifying", R: "Race", FP: "Practice" };
+  var GROUP = { GT3: "GT3", GT4: "GT4", GT2: "GT2", GTC: "Cup cars", TCX: "TCX", FreeForAll: "Any car" };
+  function trackName(k){ var t = (D.tracks || []).filter(function(x){ return x.key === k; })[0]; return t ? t.name : k; }
+
+  function render(){
+    var S = D.server || {};
+    $("demo").innerHTML = (DEMO || D.demo) ? '<span class="demo-flag">Sample data, not the real server</span>' : "";
+    $("demolink").textContent = DEMO ? "back to the real server" : "see it with sample data";
+    $("demolink").href = DEMO ? "./" : "?demo";
+    renderLive();
+    renderLedger(); renderStandings(); renderRecords(); renderSessions(); renderDrivers(); renderHonours(); renderGarage(); renderHeat(); renderChron(); renderPit();
+  }
+
+  function renderLive(){
+    var S = D.server || {}, stale = Date.now() - D.updated > 20 * 60000;
+    var pill = $("pill"), cls = "pill ", txt;
+    if (stale) { cls += "warn"; txt = "No recent update"; }
+    else if (S.online && S.answering) { cls += "on"; txt = "Server live"; }
+    else if (S.online) { cls += "warn"; txt = "Not answering"; }
+    else { cls += "off"; txt = "Offline"; }
+    pill.className = cls; pill.querySelector("span").textContent = txt;
+    $("upd").textContent = "updated " + ago(D.updated);
+    var fmt = (S.format || []).map(function(f){ return (f.type === "R" ? "R" : f.type === "Q" ? "Q" : "P") + f.mins; }).join(" · ");
+    var wx = (S.temp != null ? S.temp + "°C" : "") + (S.rain > 0 ? ", rain " + Math.round(S.rain * 100) + "%" : S.clouds != null ? (S.clouds >= 0.6 ? ", overcast" : S.clouds >= 0.3 ? ", some cloud" : ", clear skies") : "");
+    var up = S.online && S.startedAt ? dur(Date.now() - new Date(S.startedAt).getTime()) : "&ndash;";
+    var sess = S.session ? (SESS[S.session] || S.session) : (S.online ? "Waiting for drivers" : "&ndash;");
+    if (S.phase && S.session) sess = (SESS[S.session] || S.session);
+    var cells = [
+      ["Track", esc(S.trackName || "&ndash;"), S.trackKm ? S.trackKm.toFixed(3) + " km" : "", "wide"],
+      ["On the server", (S.online ? S.connections : 0) + '<span class="faint" style="font-size:15px"> / ' + (S.slots || 30) + "</span>", "drivers + spectators", ""],
+      ["Car class", esc(GROUP[S.carGroup] || S.carGroup || "&ndash;"), "", ""],
+      ["Session", esc(sess), S.phase ? esc(S.phase) : "", ""],
+      ["Weekend format", esc(fmt || "&ndash;"), "minutes: practice, qualifying, race", ""],
+      ["Weather", esc(wx || "&ndash;"), S.randomness != null ? (S.randomness >= 4 ? "changeable" : "settled") : "", ""],
+      ["Up for", up, S.online ? "since " + dlong(S.startedAt) : "", ""]
+    ];
+    $("live").innerHTML = cells.map(function(c){ return '<div class="cell ' + c[3] + '"><div class="k">' + c[0] + '</div><div class="v">' + c[1] + '</div><div class="s">' + (c[2] || "&nbsp;") + '</div></div>'; }).join("");
+    $("joinname").textContent = S.name || "406 ACC Server";
+    $("joincar").textContent = S.carGroup && S.carGroup !== "FreeForAll" ? "Choose a " + (GROUP[S.carGroup] || S.carGroup) + " car. The server only lets in its car class." : "Any car is allowed on this server.";
+    var on = D.online || [];
+    if (!S.online) $("ontrack").innerHTML = '<span class="dim">The server is offline right now.</span>';
+    else if (on.length) $("ontrack").innerHTML = '<div class="chips">' + on.map(function(o){ return '<span class="chip"><span class="bar" style="background:' + carColor(o.model) + '"></span>' + esc(o.name) + ' <small>' + esc(carName(o.model)) + '</small></span>'; }).join("") + '</div>';
+    else if (S.connections) $("ontrack").innerHTML = '<span class="dim"><b class="green">' + S.connections + '</b> connected. Names show up here once the server writes them to its log.</span>';
+    else $("ontrack").innerHTML = '<span class="dim">Nobody yet. The track is all yours.</span>';
+  }
+
+  function renderLedger(){
+    var T = D.totals || {};
+    var tiles = [["Races", T.races], ["Sessions", T.sessions], ["Laps", T.laps], ["Kilometres", T.km], ["Hours on track", T.hours], ["Drivers", T.drivers], ["Tracks", T.tracks]];
+    $("ledger").innerHTML = tiles.map(function(t){ return '<div class="panel tile"><div class="n">' + n0(t[1]) + '</div><div class="l">' + t[0] + '</div></div>'; }).join("");
+  }
+
+  function emptyBox(title, text){ return '<div class="empty"><b>' + title + '</b>' + text + '</div>'; }
+  function pos(p){ return '<span class="pos ' + (p <= 3 ? "p" + p : "") + '">' + p + '</span>'; }
+  function driverCell(name, code, model){ return '<div class="drv"><span class="stripe" style="background:' + carColor(model) + '"></span><span class="nm">' + esc(name) + '</span>' + (code ? ' <span class="code">' + esc(code) + '</span>' : "") + '</div>'; }
+
+  function renderStandings(){
+    var ds = (D.drivers || []).filter(function(d){ return d.races > 0; });
+    if (!ds.length) { $("standings-t").innerHTML = emptyBox("No races yet", "The table fills in after the first race with two or more cars."); return; }
+    var h = '<table class="tt"><thead><tr><th>Pos</th><th>Driver</th><th class="r">Pts</th><th class="c">Wins</th><th class="c hide-sm">Podiums</th><th class="c hide-sm">Poles</th><th class="c hide-sm">Fastest laps</th><th class="c">Races</th><th class="c hide-sm">Avg finish</th><th>Form</th></tr></thead><tbody>';
+    ds.forEach(function(d, i){
+      h += '<tr><td>' + pos(i + 1) + '</td><td>' + driverCell(d.name, d.short, d.favCar) + '</td><td class="r pts">' + d.points + '</td><td class="c mono">' + d.wins + '</td><td class="c mono hide-sm">' + d.podiums +
+        '</td><td class="c mono hide-sm">' + d.poles + '</td><td class="c mono hide-sm">' + (d.fl ? '<span class="purple">' + d.fl + '</span>' : 0) + '</td><td class="c mono">' + d.races + '</td><td class="c mono hide-sm">' + (d.avg != null ? d.avg.toFixed(1) : "&ndash;") +
+        '</td><td><span class="form">' + (d.form || []).map(function(f){ return '<span class="f' + f.p + '" title="' + esc(trackName(f.track) + ", " + dshort(f.t) + ", P" + f.p + " of " + f.n) + '">' + f.p + '</span>'; }).join("") + '</span></td></tr>';
+    });
+    $("standings-t").innerHTML = h + '</tbody></table>';
+  }
+
+  function renderRecords(){
+    var ts = (D.tracks || []).filter(function(t){ return t.record; });
+    if (!ts.length) { $("recs").innerHTML = '<div class="panel" style="grid-column:1/-1">' + emptyBox("No lap records yet", "Drive one clean lap anywhere and it's yours.") + '</div>'; return; }
+    $("recs").innerHTML = ts.map(function(t){
+      var r = t.record, sec = t.sectors || [];
+      var secs3 = [0, 1, 2].map(function(i){ var s = sec[i]; return '<div><div class="k">S' + (i + 1) + '</div><div class="v">' + (s ? secs(s.ms) : "&ndash;") + '</div><div class="w">' + (s ? esc(s.who) : "") + '</div></div>'; }).join("");
+      var top = (t.top || []).slice(0, 5).map(function(x, i){ return '<tr><td><span class="faint mono">' + (i + 1) + '</span>&nbsp; ' + esc(x.who) + ' <span class="faint" style="font-size:12px">' + esc(carName(x.model)) + '</span></td><td class="r ' + (i === 0 ? "purple" : "") + '">' + lap(x.ms) + '</td></tr>'; }).join("");
+      return '<div class="panel accent rec"><div class="tn">' + esc(t.name) + '</div><div class="tl">' + (t.km ? t.km.toFixed(3) + " km &middot; " : "") + n0(t.laps) + ' laps &middot; ' + t.sessions + ' sessions</div>' +
+        '<div class="time">' + lap(r.ms) + '</div><div class="by"><b>' + esc(r.who) + '</b> &middot; ' + esc(carName(r.model)) + ' &middot; ' + dshort(r.t) + '</div>' +
+        '<div class="sect">' + secs3 + '</div><table class="mini">' + top + '</table>' +
+        (t.theo ? '<div class="theo">Best sectors combined: <span class="mono">' + lap(t.theo) + '</span> (' + ((r.ms - t.theo) / 1000).toFixed(3) + ' s still on the table)</div>' : "") + '</div>';
+    }).join("");
+  }
+
+  function renderSessions(){
+    var ss = (D.recent || []).slice().reverse();
+    if (!ss.length) { $("sessions").innerHTML = '<div class="panel">' + emptyBox("No sessions yet", "Results appear here when a session with at least one driver finishes.") + '</div>'; return; }
+    $("sessions").innerHTML = ss.map(function(s, i){
+      var isR = s.type === "R", rows = s.rows || [];
+      var win = rows[0] ? (isR ? "Winner " : s.type === "Q" ? "Pole " : "Fastest ") + "<b>" + esc(rows[0].who) + "</b>" : "";
+      var t = '<table class="tt"><thead><tr><th>Pos</th><th>#</th><th>Driver</th><th class="hide-sm">Car</th><th class="c">Laps</th><th class="r">Best lap</th>' + (isR ? '<th class="r">Time</th><th class="r">Gap</th>' : '<th class="r">Gap</th>') + '<th class="c hide-sm">Pen</th></tr></thead><tbody>';
+      rows.forEach(function(r){
+        var fast = r.who === s.fastest;
+        t += '<tr><td>' + pos(r.p) + '</td><td class="mono dim">' + r.num + '</td><td>' + driverCell(r.who, r.short, r.model) + '</td><td class="dim hide-sm">' + esc(carName(r.model)) + '</td><td class="c mono">' + r.laps +
+          '</td><td class="r mono ' + (fast ? "purple" : "") + '">' + lap(r.best) + '</td>' + (isR ? '<td class="r mono">' + race(r.total) + '</td>' : "") + '<td class="r mono dim">' + (r.gap || "") + '</td><td class="c mono hide-sm">' + (r.pens ? '<span class="yellow">' + r.pens + '</span>' : "") + '</td></tr>';
+      });
+      t += '</tbody></table>';
+      return '<details class="panel sess"' + (i === 0 ? " open" : "") + '><summary><span class="badge ' + s.type + '">' + (SESS[s.type] || s.type) + '</span>' + (s.wet ? '<span class="badge wet">Wet</span>' : "") +
+        '<span class="st">' + esc(s.trackName) + '</span><span class="sd">' + dlong(s.t) + ' &middot; ' + rows.length + ' car' + (rows.length === 1 ? "" : "s") + '</span><span class="win">' + win + '</span></summary><div class="body scroll">' + t + '</div></details>';
+    }).join("");
+  }
+
+  function renderDrivers(){
+    var ds = D.drivers || [];
+    if (!ds.length) { $("cards").innerHTML = '<div class="panel" style="grid-column:1/-1">' + emptyBox("The grid is empty", "Every driver who sets a lap gets a card here.") + '</div>'; return; }
+    $("cards").innerHTML = ds.map(function(d){
+      var clean = d.laps ? Math.round(100 * d.valid / d.laps) : 0;
+      var pens = d.pens ? Object.keys(d.penKinds || {}).map(function(k){ return k.replace(/([a-z])([A-Z])/g, "$1 $2").toLowerCase() + " " + d.penKinds[k]; }).join(", ") : "none";
+      var pbs = (d.pb || []).map(function(p){ return '<tr><td>' + esc(trackName(p.track)) + ' <span class="faint" style="font-size:12px">' + esc(carName(p.model)) + '</span></td><td class="r ' + (p.rec ? "purple" : "green") + '">' + lap(p.ms) + '</td></tr>'; }).join("");
+      return '<div class="panel card"><div class="top"><div class="avatar" style="background:' + carColor(d.favCar) + ';color:' + (carColor(d.favCar) === "#d9d9d9" || carColor(d.favCar) === "#d8b400" || carColor(d.favCar) === "#b9bec7" ? "#111" : "#fff") + '">' + esc(d.short) + '</div><div style="min-width:0"><div class="nm">' + esc(d.name) + '</div><div class="sub">' +
+        (d.races ? d.points + " pts &middot; " : "") + 'last on track ' + dshort(d.last) + '</div></div></div>' +
+        '<div class="stats"><div><div class="n">' + d.wins + '</div><div class="l">Wins</div></div><div><div class="n">' + d.podiums + '</div><div class="l">Podiums</div></div><div><div class="n">' + d.poles + '</div><div class="l">Poles</div></div><div><div class="n ' + (d.records ? "purple" : "") + '">' + d.records + '</div><div class="l">Records</div></div>' +
+        '<div><div class="n">' + n0(d.laps) + '</div><div class="l">Laps</div></div><div><div class="n">' + n0(Math.round(d.km)) + '</div><div class="l">km</div></div><div><div class="n">' + d.hours.toFixed(1) + '</div><div class="l">Hours</div></div><div><div class="n">' + clean + '%</div><div class="l">Clean laps</div></div></div>' +
+        '<div class="facts"><span>Favourite car</span><b>' + esc(carName(d.favCar)) + '</b><span>Favourite track</span><b>' + esc(trackName(d.favTrack)) + '</b><span>Best finish</span><b>' + (d.best ? "P" + d.best : "&ndash;") + (d.avg != null ? ' <span class="faint">(avg ' + d.avg.toFixed(1) + ')</span>' : "") + '</b><span>Penalties</span><b>' + esc(pens) + '</b><span>First race day</span><b>' + dshort(d.first) + '</b></div>' +
+        (pbs ? '<details class="pbs"><summary>Personal bests (' + d.pb.length + ')</summary><table>' + pbs + '</table></details>' : "") + '</div>';
+    }).join("");
+  }
+
+  function renderHonours(){
+    var ds = (D.drivers || []).slice();
+    if (!ds.length) { $("hon").innerHTML = '<div class="panel" style="grid-column:1/-1">' + emptyBox("No titles yet", "Honours are handed out once people start driving.") + '</div>'; return; }
+    function top(key, min){ var c = ds.filter(function(d){ return (typeof key === "function" ? key(d) : d[key]) > (min || 0); }); c.sort(function(a, b){ return (typeof key === "function" ? key(b) - key(a) : b[key] - a[key]); }); return c[0]; }
+    function low(key, filt){ var c = ds.filter(filt); c.sort(function(a, b){ return key(a) - key(b); }); return c[0]; }
+    var list = [];
+    var x;
+    if ((x = top("points"))) list.push(["Championship leader", x.name, x.points + " points"]);
+    if ((x = top("wins"))) list.push(["Winningest", x.name, x.wins + " win" + (x.wins === 1 ? "" : "s")]);
+    if ((x = top("records"))) list.push(["Record breaker", x.name, x.records + " track record" + (x.records === 1 ? "" : "s")]);
+    if ((x = top("poles"))) list.push(["Pole sitter", x.name, x.poles + " pole" + (x.poles === 1 ? "" : "s")]);
+    if ((x = top("laps"))) list.push(["Iron man", x.name, n0(x.laps) + " laps, " + n0(Math.round(x.km)) + " km"]);
+    if ((x = low(function(d){ return d.pens / d.laps; }, function(d){ return d.laps >= 30; }))) list.push(["Mr Clean", x.name, (x.pens ? (100 * x.pens / x.laps).toFixed(1) + " penalties per 100 laps" : "no penalties at all")]);
+    if ((x = top(function(d){ return d.laps ? 100 * (d.laps - d.valid) / d.laps : 0; }, 0))) list.push(["Track limits enjoyer", x.name, Math.round(100 * (x.laps - x.valid) / x.laps) + "% of laps invalidated"]);
+    if ((x = top("fl"))) list.push(["Purple patch", x.name, x.fl + " fastest race lap" + (x.fl === 1 ? "" : "s")]);
+    $("hon").innerHTML = list.map(function(h){ return '<div class="panel accent hon"><div class="k">' + h[0] + '</div><div class="w">' + esc(h[1]) + '</div><div class="d">' + esc(h[2]) + '</div></div>'; }).join("");
+  }
+
+  function renderGarage(){
+    var ms = D.models || [];
+    if (!ms.length) { $("garage-b").innerHTML = emptyBox("The garage is empty", "Cars show up here once they've done a lap."); return; }
+    var max = Math.max.apply(null, ms.map(function(m){ return m.laps; }));
+    $("garage-b").innerHTML = ms.map(function(m){
+      return '<div class="gbar"><span class="nm">' + esc(carName(m.model)) + '</span><span class="track"><span class="fill" style="display:block;width:' + Math.max(2, 100 * m.laps / max) + '%;background:' + carColor(m.model) + '"></span></span><span class="v">' + n0(m.laps) + ' laps' + (m.wins ? ' &middot; ' + m.wins + ' win' + (m.wins === 1 ? "" : "s") : "") + ' &middot; ' + m.drivers + ' driver' + (m.drivers === 1 ? "" : "s") + '</span></div>';
+    }).join("");
+  }
+
+  function renderHeat(){
+    var grid = [], max = 0, i, h;
+    for (i = 0; i < 7; i++) { grid.push([]); for (h = 0; h < 24; h++) grid[i].push(0); }
+    (D.when || []).forEach(function(w){ var d = new Date(w[0]); var v = grid[(d.getDay() + 6) % 7][d.getHours()] += (w[2] || 1); if (v > max) max = v; });
+    var days = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], out = '<span></span>';
+    for (h = 0; h < 24; h++) out += '<span class="hh">' + (h % 3 === 0 ? h : "") + '</span>';
+    for (i = 0; i < 7; i++) {
+      out += '<span class="hl">' + days[i] + '</span>';
+      for (h = 0; h < 24; h++) { var v = grid[i][h], a = max ? v / max : 0; out += '<span class="hc" title="' + days[i] + " " + h + ':00 - ' + v + ' driver-sessions" style="' + (v ? "background:rgba(228,32,46," + (0.18 + 0.82 * a).toFixed(2) + ")" : "") + '"></span>'; }
+    }
+    $("heat").innerHTML = out;
+  }
+
+  function renderChron(){
+    var ev = (D.chronicle || []).slice().reverse();
+    if (!ev.length) { $("chron").innerHTML = emptyBox("Nothing written yet", "The first race will be the first entry."); return; }
+    var icon = { record: "⏱", win: "1", debut: "+", milestone: "★", first: "▶" };
+    $("chron").innerHTML = ev.slice(0, 40).map(function(e){ return '<div class="ev ' + e.kind + '"><span class="when">' + dshort(e.t) + '</span><span class="ic">' + (icon[e.kind] || "•") + '</span><span>' + esc(e.text) + '</span></div>'; }).join("");
+  }
+
+  function renderPit(){
+    var S = D.server || {}, sm = D.samples || [], up = 0;
+    sm.forEach(function(s){ if (s.up) up++; });
+    var pct = sm.length ? (100 * up / sm.length) : 0;
+    var weekAgo = Date.now() - 7 * 86400000;
+    var boots = (D.boots || []).filter(function(b){ return new Date(b).getTime() >= weekAgo; }).length;
+    var hangs = (D.hangs || []).filter(function(b){ return new Date(b.t).getTime() >= weekAgo; }).length;
+    var B = D.backups || {};
+    var tiles = [["Uptime", sm.length > 1 ? pct.toFixed(pct > 99.9 ? 1 : 1) + "%" : "&ndash;", "of the collector's checks"], ["Boots", boots, "server starts this week"], ["Hang restarts", hangs, "frozen and restarted by the watcher"], ["Backups", n0(B.count), (B.totalMB || 0) + " MB of config + results"]];
+    $("pit").innerHTML = tiles.map(function(t){ return '<div class="panel tile"><div class="n">' + t[1] + '</div><div class="l">' + t[0] + '</div><div class="faint" style="font-size:12px;margin-top:2px">' + t[2] + '</div></div>'; }).join("");
+    $("ch-conn").innerHTML = spark(sm, "n", "#2fd673");
+    $("ch-ram").innerHTML = spark(sm, "ram", "#3aa0ff");
+  }
+
+  function spark(sm, key, color){
+    if (sm.length < 2) return '<div class="faint" style="font-size:13px">Collecting... the chart starts after a few checks.</div>';
+    var W = 600, H = 120, P = 4, t0 = sm[0].t, t1 = sm[sm.length - 1].t, span = Math.max(1, t1 - t0);
+    var max = Math.max(1, Math.max.apply(null, sm.map(function(s){ return s[key] || 0; })));
+    function x(t){ return P + (W - 2 * P) * (t - t0) / span; }
+    function y(v){ return H - P - (H - 2 * P - 14) * v / max; }
+    var bands = "", pts = [], i;
+    for (i = 0; i < sm.length; i++) {
+      var s = sm[i];
+      if (!s.up) { var nx = i + 1 < sm.length ? sm[i + 1].t : s.t + 300000; bands += '<rect x="' + x(s.t).toFixed(1) + '" y="0" width="' + Math.max(1.5, x(nx) - x(s.t)).toFixed(1) + '" height="' + H + '" fill="rgba(228,32,46,.28)"/>'; }
+      pts.push(x(s.t).toFixed(1) + "," + y(s[key] || 0).toFixed(1));
+    }
+    var area = "M" + x(t0).toFixed(1) + "," + (H - P) + " L" + pts.join(" L") + " L" + x(t1).toFixed(1) + "," + (H - P) + " Z";
+    return '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" role="img" aria-label="' + key + ' over the last 7 days">' + bands +
+      '<path d="' + area + '" fill="' + color + '" fill-opacity=".16"/><polyline points="' + pts.join(" ") + '" fill="none" stroke="' + color + '" stroke-width="1.6" vector-effect="non-scaling-stroke"/>' +
+      '<text x="' + (W - P) + '" y="12" fill="#68717e" font-size="11" text-anchor="end" font-family="JetBrains Mono, monospace">max ' + max + '</text></svg>';
+  }
+
+  function refresh(){
+    fetch(SRC + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(j){ D = j; render(); })
+      .catch(function(){ if (!D) { $("pill").className = "pill warn"; $("pill").querySelector("span").textContent = "No data yet"; $("upd").textContent = "the collector hasn't published yet"; } });
+  }
+  refresh(); setInterval(refresh, REFRESH);
+  setInterval(function(){ if (D) renderLive(); }, 30000);
+})();
+</script>
+</body>
+</html>

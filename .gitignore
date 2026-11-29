@@ -1,0 +1,5 @@
+# Local-only state and tuning dumps - never commit these
+collector/config.ps1
+collector/state.json
+collector/unparsed.log
+collector/last-push.txt
